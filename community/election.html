@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Elections — Willow Bend HOA</title>
+<link rel="stylesheet" href="chrome.css">
+<link rel="stylesheet" href="workflows.css">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="workflow-page" data-screen="elections">
+<header class="topbar">
+  <div class="in">
+    <a class="brand" href="index.html">WILLOW BEND HOA</a>
+    <nav class="navr" aria-label="Main navigation">
+      <a href="about.html">ABOUT</a><a href="governance.html">GOVERNANCE</a><a href="meetings.html">MINUTES</a><a href="calendar.html">CALENDAR</a><a href="reservations.html">RESERVATIONS</a><a href="current.html">NEWS &amp; NOTICES</a><a href="finances.html">FINANCIALS</a>
+      <a class="login" href="login.html">OWNER LOGIN</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu">MENU</button>
+  </div>
+</header>
+<div class="preview-note" hidden></div>
+<main id="workflow" tabindex="-1"><noscript>Enable JavaScript to view elections.</noscript></main>
+<dialog id="preview-dialog" aria-labelledby="dialog-title">
+  <button class="dialog-close" aria-label="Close dialog">←</button>
+  <h2 id="dialog-title"></h2>
+  <div id="dialog-content"></div>
+  <button class="dialog-done">Done</button>
+</dialog>
+<footer class="foot"></footer>
+<script src="chrome.js"></script>
+<script src="workflow-templates.js"></script>
+<script src="workflows.js"></script>
+<script src="workflow-model.js"></script>
+<script>window.startHoaPreview()</script>
+</body>
+</html>

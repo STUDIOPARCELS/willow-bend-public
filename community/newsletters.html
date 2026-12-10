@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newsletters — Willow Bend HOA</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Willow Bend HOA">
+<meta property="og:title" content="Newsletters — Willow Bend HOA">
+<meta property="og:description" content="Documents, minutes, calendar and reservations for Willow Bend owners in Meridian, Idaho.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Newsletters — Willow Bend HOA">
+<meta name="twitter:description" content="Documents, minutes, calendar and reservations for Willow Bend owners in Meridian, Idaho.">
+<meta name="description" content="Documents, minutes, calendar and reservations for Willow Bend owners in Meridian, Idaho.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chrome.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:#EFEFEE;font-family:'Instrument Sans',sans-serif;color:#1C1F24;
+    display:flex;flex-direction:column;min-height:100vh;gap:clamp(28px,3vw,48px)}
+  a{color:#5A6B42} a:hover{color:#3A3D41}
+  .in{width:100%;max-width:1800px;margin:0 auto;padding-left:clamp(24px,3.4vw,64px);padding-right:clamp(24px,3.4vw,64px)}
+  .wrap{width:100%;max-width:1800px;margin:auto;background:#F7F7F6;flex:0 0 auto;box-shadow:none}
+  .wrap .in{max-width:none}
+
+  .topbar{background:#1C1F24}
+  .topbar .in{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
+  .navr{display:flex;align-items:center;gap:clamp(16px,2.2vw,36px);font-size:13px;letter-spacing:.1em;color:#C5C6C8;font-weight:500;flex-wrap:wrap}
+  .navr a{color:#C5C6C8;text-decoration:none}
+  .navr a:hover{color:#F7F7F6}
+  .navr a.here{color:#F7F7F6;font-weight:700}
+  .login{background:rgba(251,249,243,.1);border:1px solid rgba(251,249,243,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    color:#F7F7F6;padding:10px 22px;font-weight:600;white-space:nowrap;cursor:pointer;text-decoration:none}
+  .login:hover{background:rgba(251,249,243,.18);color:#F7F7F6}
+
+  .pagehead .in{display:flex;align-items:baseline;justify-content:space-between;gap:48px;padding-top:28px;padding-bottom:24px;flex-wrap:wrap}
+  .pagehead .bc{font-size:12px;letter-spacing:.14em;color:#8A8D91;font-weight:600}
+  .pagehead .bc a{text-decoration:none;color:#5A6B42}
+  .pagehead .bc a:hover{color:#5A6B42}
+  .pagehead h1{margin:0;font-size:34px;font-weight:700;letter-spacing:-.02em;color:#3A3D41;display:inline;margin-left:10px}
+  .pagehead .sub{font-size:13px;color:#5C5F63}
+  .pagehead .sub a{font-weight:600;text-decoration:none}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr 1fr 1.15fr}
+  @media(max-width:1100px){.cols{grid-template-columns:1fr 1fr}}
+  @media(max-width:640px){.cols{grid-template-columns:1fr}}
+  .ycol{padding:34px clamp(20px,2.4vw,40px) 44px}
+  /* Each year block takes its own band so the columns read apart:
+     cream, pine, mist, umber, parchment. */
+  .ycol.a{background:#F7F7F6}
+  .ycol.b{background:#EFEFEE}
+  .ycol.c{background:#F7F7F6}
+  .ycol.dk{background:#1C1F24;color:#F7F7F6}
+  .ycol.dk h2{color:#F7F7F6}
+  .ycol.dk .nrow{border-color:rgba(251,249,243,.18)}
+  .ycol.dk .nrow .s{color:#F7F7F6}
+  .ycol.dk .nrow .s:hover{color:#C5C6C8}
+  .ycol.dk .nrow .d{color:#A8AAAD}
+  .ycol.dk .ynote{color:#A8AAAD}
+  .ycol h2{margin:0 0 18px;font-size:26px;font-weight:700;color:#3A3D41}
+  .nrow{border-top:1px solid #D8D8D6;padding:13px 2px;display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+  .nrow:last-of-type{border-bottom:1px solid #D8D8D6}
+  .nrow .s{font-size:14.5px;font-weight:700;color:#3A3D41;text-decoration:none}
+  .nrow .s:hover{color:#5A6B42}
+  .nrow .d{font-size:12.5px;color:#8A8D91;white-space:nowrap}
+  .chipL{background:#5A6B42;color:#F7F7F6;font-size:10px;letter-spacing:.12em;font-weight:700;padding:3px 8px;margin-left:10px;vertical-align:2px}
+  .ynote{font-size:12.5px;color:#8A8D91;margin-top:12px;line-height:1.6}
+
+  .ycol.pine{background:#3A3D41;color:#F7F7F6}
+  .ycol.pine h2{color:#F7F7F6}
+  .ycol.pine .nrow{border-color:rgba(251,249,243,.18)}
+  .ycol.pine .nrow .s{color:#F7F7F6}
+  .ycol.pine .nrow .s:hover{color:#C5C6C8}
+  .ycol.pine .nrow .d{color:#A8AAAD}
+  .ycol.pine .ynote{color:#A8AAAD}
+  .pine .note{font-size:13px;color:#C5C6C8;line-height:1.6;margin-bottom:18px}
+  .pine .yl{display:flex;flex-wrap:wrap;gap:10px 18px}
+  .pine .yl a{font-size:14.5px;font-weight:700;color:#F7F7F6;text-decoration:underline;text-underline-offset:4px;
+    text-decoration-thickness:1px;text-decoration-color:#A8AAAD}
+  .pine .yl a:hover{color:#C5C6C8}
+  .pine .fine{font-size:12px;color:#A8AAAD;margin-top:18px;line-height:1.6}
+
+  .foot{background:#1C1F24;color:#C5C6C8}
+  .foot .in{display:flex;align-items:center;justify-content:space-between;gap:48px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
+  .contact-btn{display:inline-flex;align-items:center;gap:16px;background:rgba(251,249,243,.08);border:1px solid rgba(251,249,243,.3);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#F7F7F6;font-size:12.5px;letter-spacing:.06em;padding:10px 22px;
+    white-space:nowrap;text-decoration:none;cursor:pointer}
+  .contact-btn:hover{background:rgba(251,249,243,.18);border-color:rgba(251,249,243,.55)}
+  .foot .right{text-align:right;font-size:12px;line-height:1.6;margin-left:auto}
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="in">
+      <a class="brand" href="index.html">WILLOW BEND HOA</a>
+      <div class="navr">
+      <a href="about.html">ABOUT</a><a href="governance.html">GOVERNANCE</a><a href="meetings.html">MINUTES</a><a href="calendar.html">CALENDAR</a><a href="reservations.html">RESERVATIONS</a><a href="current.html">NEWS &amp; NOTICES</a><a href="finances.html">FINANCIALS</a>
+      <a class="login" href="login.html">OWNER LOGIN</a>
+    </div>
+      <button class="burger" id="burger" aria-label="Open menu">MENU</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="pagehead">
+      <div class="in">
+        <span class="bc"><a href="meetings.html">MINUTES</a><a href="current.html">CURRENT</a> /</span><h1>Newsletters</h1>
+        <span class="sub">Current issue &middot; <a href="mailto:manager@willowbendhoa.org?subject=Add me to the Willow Bend newsletter list">Subscribe &rarr;</a></span>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div class="ycol a">
+        <h2>2026</h2>
+        <div class="nrow"><a class="s" href="view.html?d=14-newsletter-2026-11.html">Fall<span class="chipL">LATEST</span></a><span class="d">November 2026</span></div>
+      </div>
+      <div class="ycol c">
+        <h2>Packet</h2>
+        <div class="note">One issue is posted. Governing documents, minutes, budget and the RFP live in the owner packet.</div>
+        <div class="yl">
+          <a href="view.html?d=INDEX.html">Open the packet</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="in">
+      <a href="contact.html" class="contact-btn"><span style="font-weight:500;color:#C5C6C8;">NEED SOMETHING?</span><span style="font-weight:700;text-decoration:underline;text-underline-offset:3px;">CONTACT US &rarr;</span></a>
+      <div class="right">
+        <div>&copy; 2026 Willow Bend HOA</div>
+        <div style="opacity:.75;">This site is for Willow Bend owners.</div>
+      </div>
+    </div>
+  </div>
+
+<script src="chrome.js"></script>
+</body>
+</html>

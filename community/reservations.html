@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reservations — Willow Bend HOA</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Willow Bend HOA">
+<meta property="og:title" content="Reservations — Willow Bend HOA">
+<meta property="og:description" content="Documents, minutes, calendar and reservations for Willow Bend owners in Meridian, Idaho.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reservations — Willow Bend HOA">
+<meta name="twitter:description" content="Documents, minutes, calendar and reservations for Willow Bend owners in Meridian, Idaho.">
+<meta name="description" content="Documents, minutes, calendar and reservations for Willow Bend owners in Meridian, Idaho.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chrome.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:#EFEFEE;font-family:'Instrument Sans',sans-serif;color:#1C1F24;
+    display:flex;flex-direction:column;min-height:100vh;gap:clamp(28px,3vw,48px)}
+  a{color:#5A6B42} a:hover{color:#3A3D41}
+  .in{width:100%;max-width:1800px;margin:0 auto;padding-left:clamp(24px,3.4vw,64px);padding-right:clamp(24px,3.4vw,64px)}
+  .wrap{width:100%;max-width:1800px;margin:auto;background:#F7F7F6;flex:0 0 auto;box-shadow:none}
+  .wrap .in{max-width:none}
+
+  .topbar{background:#1C1F24}
+  .topbar .in{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
+  .navr{display:flex;align-items:center;gap:clamp(16px,2.2vw,36px);font-size:13px;letter-spacing:.1em;color:#C5C6C8;font-weight:500;flex-wrap:wrap}
+  .navr a{color:#C5C6C8;text-decoration:none}
+  .navr a:hover{color:#F7F7F6}
+  .navr a.here{color:#F7F7F6;font-weight:700}
+  .login{background:rgba(251,249,243,.1);border:1px solid rgba(251,249,243,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    color:#F7F7F6;padding:10px 22px;font-weight:600;white-space:nowrap;cursor:pointer}
+  .login:hover{background:rgba(251,249,243,.18)}
+
+  .pagehead .in{display:flex;align-items:baseline;justify-content:space-between;gap:48px;padding-top:28px;padding-bottom:22px;flex-wrap:wrap}
+  .pagehead h1{margin:0;font-size:34px;font-weight:700;letter-spacing:-.02em;color:#3A3D41}
+  .pagehead .sub{font-size:13px;color:#5C5F63}
+
+  .band{padding-top:38px;padding-bottom:40px}
+  .band .in{display:grid;grid-template-columns:260px 1fr;gap:56px;align-items:start}
+  @media(max-width:980px){.band .in{grid-template-columns:1fr;gap:18px}}
+  .lab{font-size:12px;letter-spacing:.18em;color:#8A8D91;font-weight:600}
+  .lab.dk{color:#5C5F63}
+  .lab.lt{color:#A8AAAD}
+  .labsub{font-size:12px;color:#8A8D91;margin-top:10px;line-height:1.6}
+
+  .grouplab{font-size:12px;letter-spacing:.14em;color:#8A8D91;font-weight:600;margin-bottom:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:22px}
+  .chip{border:1px solid #A8AAAD;background:#F7F7F6;color:#3A3D41;font-size:12.5px;font-weight:600;
+    padding:8px 16px;cursor:pointer}
+  .chip:hover{border-color:#5A6B42;background:#EFEFEE}
+  .chip.on{border-color:#5A6B42;background:#5A6B42;color:#F7F7F6}
+
+  .chip.out{border-style:dashed;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+  .chip.out:hover{border-style:solid;border-color:#5A6B42;background:#EFEFEE}
+  .chip .ext{font-size:11px;opacity:.7}
+  .chip.taken{background:#EFEFEE;border-color:#D8D8D6;color:#A8AAAD;cursor:default;text-decoration:line-through}
+  .chip.taken:hover{border-color:#D8D8D6}
+  .bookbtn{display:inline-block;background:#5A6B42;color:#F7F7F6;font-size:13px;font-weight:700;
+    letter-spacing:.06em;padding:12px 28px;border:0;cursor:pointer;margin-top:2px}
+  .bookbtn:hover{background:#3A3D41}
+  .bookbtn.off{background:#3A3D41;color:#A8AAAD;cursor:default}
+
+  .cform{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:680px}
+  @media(max-width:700px){.cform{grid-template-columns:1fr}}
+  .band.midsect .lab{color:#1C1F24}
+  .band.midsect .labsub{color:#3A3D41}
+  .band.midsect .sub{color:#3A3D41}
+  .cform input,.cform select{width:100%;background:#F7F7F6;border:1px solid #5A6B42;padding:12px 14px;
+    font:500 13.5px/1.3 'Instrument Sans',sans-serif;color:#1C1F24;outline:none}
+  .cform input:focus,.cform select:focus{border-color:#5A6B42}
+  .cform .times{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .okmsg{margin-top:12px;font-size:13px;color:#5C5F63;display:none}
+  .okmsg.on{display:block}
+
+  .mine .r{border-top:1px solid #5C5F63;padding:15px 2px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:baseline}
+  .mine .r:last-child{border-bottom:1px solid #5C5F63}
+  .mine .r .d{font-size:14px;color:#F7F7F6}
+  .mine .r .d b{color:#F7F7F6}
+  .mine .r .c{font-size:12.5px;font-weight:600;color:#A8AAAD;cursor:pointer}
+  .mine .r .c:hover{color:#F7F7F6}
+
+  .foot{background:#1C1F24;color:#C5C6C8}
+  .foot .in{display:flex;align-items:center;justify-content:space-between;gap:48px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
+  .contact-btn{display:inline-flex;align-items:center;gap:16px;background:rgba(251,249,243,.08);border:1px solid rgba(251,249,243,.3);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#F7F7F6;font-size:12.5px;letter-spacing:.06em;padding:10px 22px;
+    white-space:nowrap;text-decoration:none;cursor:pointer}
+  .contact-btn:hover{background:rgba(251,249,243,.18);border-color:rgba(251,249,243,.55)}
+  .foot .right{text-align:right;font-size:12px;line-height:1.6;margin-left:auto}
+
+  .veil{position:fixed;inset:0;background:rgba(28,31,36,.6);backdrop-filter:blur(3px);
+    display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+  .veil.on{display:flex}
+  .gate{background:#F7F7F6;max-width:420px;width:100%;padding:38px 36px;box-shadow:0 40px 80px -20px rgba(0,0,0,.5)}
+  .gate .b2{font-size:19px;font-weight:700;letter-spacing:.02em;color:#3A3D41}
+  .gate .b2 small{display:block;font-size:10px;letter-spacing:.3em;color:#8A8D91;font-weight:600;margin-top:6px}
+  .gate p{font-size:13.5px;color:#5C5F63;margin:14px 0 4px;line-height:1.55}
+  .gate label{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;margin:18px 0 7px}
+  .gate input{width:100%;padding:12px 14px;font:400 15px/1.3 'Instrument Sans',sans-serif;border:1px solid #D8D8D6;background:#fff;outline:none}
+  .gate input:focus{border-color:#5A6B42}
+  .gate .go-btn{width:100%;margin-top:24px;padding:15px;font:700 14px/1 'Instrument Sans',sans-serif;letter-spacing:.06em;color:#fff;background:#5A6B42;border:0;cursor:pointer}
+  .gate .go-btn:hover{background:#3A3D41}
+  .gate .fine{font-size:12.5px;color:#5C5F63;margin-top:16px;text-align:center;line-height:1.6}
+  .gate .close{float:right;border:0;background:none;font-size:20px;cursor:pointer;color:#5C5F63}
+
+  .chdet summary{display:none}
+  @media(max-width:700px){
+    /* Courts lead on a phone. The clubhouse form is six fields tall, so it
+       folds away behind its own line until an owner asks for it. */
+    .chdet summary{display:block;list-style:none;cursor:pointer;font-size:14px;font-weight:700;
+      color:#1C1F24;padding:12px 0;min-height:44px}
+    .chdet summary::-webkit-details-marker{display:none}
+    .chdet[open] summary{margin-bottom:6px}
+    .band.midsect{padding-top:18px !important;padding-bottom:20px !important}
+    .band.midsect .labsub{font-size:12.5px}
+    .cardt{font-size:23px}
+    .bookbtn{width:100%;justify-content:center;text-align:center}
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="in">
+      <a class="brand" href="index.html">WILLOW BEND HOA</a>
+      <div class="navr">
+      <a href="about.html">ABOUT</a><a href="governance.html">GOVERNANCE</a><a href="meetings.html">MINUTES</a><a href="calendar.html">CALENDAR</a><a href="reservations.html" class="on">RESERVATIONS</a><a href="current.html">NEWS &amp; NOTICES</a><a href="finances.html">FINANCIALS</a>
+      <a class="login" href="login.html">OWNER LOGIN</a>
+    </div>
+      <button class="burger" id="burger" aria-label="Open menu">MENU</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="pagehead">
+      <div class="in">
+        <h1>Reservations</h1>
+        <span class="sub">Courts, bowling alley and clubhouse &mdash; owners only.</span>
+      </div>
+    </div>
+
+    <div class="band" style="background:#F7F7F6;">
+      <div class="in">
+        <div><div class="lab">RESERVE A COURT</div>
+          <div class="labsub">A crossed-out time is already booked. Two pickleball courts and the bowling alley. Owners only.</div></div>
+        <div>
+          <div class="grouplab">COURT</div>
+          <div class="chips" id="courts"></div>
+          <div class="grouplab">DAY</div>
+          <div class="chips" id="days"></div>
+          <div class="grouplab">TIME</div>
+          <div class="chips" id="times"></div>
+          <button class="bookbtn off" id="bookbtn">PICK A TIME</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="band midsect" style="background:#A8AAAD;">
+      <div class="in">
+        <div><div class="lab dk">RESERVE CLUBHOUSE</div>
+          <div class="labsub">Owners reserve through Westgate and must attend throughout. Pool, spa, deck and bathrooms stay open to all owners during a private function.</div></div>
+        <div>
+          <details class="chdet" open>
+            <summary>Request the clubhouse &rarr;</summary>
+          <form id="clubform">
+            <div class="cform">
+              <input type="date" id="cf-date" required title="Date">
+              <div class="times"><input type="time" id="cf-start" required title="From"><input type="time" id="cf-end" required title="To"></div>
+              <input type="text" id="cf-occ" placeholder="Occasion" required>
+              <select id="cf-guests"><option value="">Guests &mdash; expected count</option><option>Under 10</option><option>10&ndash;25</option><option>25&ndash;50</option><option>50&ndash;75</option></select>
+              <input type="text" id="cf-house" placeholder="Household &mdash; name or address" required style="grid-column:1/-1;">
+            </div>
+            <div style="margin-top:16px;"><button class="bookbtn" type="submit">REQUEST THE CLUBHOUSE &rarr;</button></div>
+            <div class="okmsg" id="cf-ok">Request sent. Management confirms by email; it appears below as pending until then.</div>
+          </form>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <div class="band" style="background:#3A3D41;">
+      <div class="in">
+        <div><div class="lab lt">YOUR RESERVATIONS</div></div>
+        <div class="mine" id="mine">
+          <div class="r"><span class="d">Nothing booked yet &mdash; pick a court and time above.</span><span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="in">
+      <a href="contact.html" class="contact-btn"><span style="font-weight:500;color:#C5C6C8;">NEED SOMETHING?</span><span style="font-weight:700;text-decoration:underline;text-underline-offset:3px;">CONTACT US &rarr;</span></a>
+      <div class="right">
+        <div>&copy; 2026 Willow Bend HOA</div>
+        <div style="opacity:.75;">This site is for Willow Bend owners.</div>
+      </div>
+    </div>
+  </div>
+
+<div class="veil" id="bookveil">
+  <div class="gate">
+    <button class="close" id="bookclose" aria-label="Close">&times;</button>
+    <div class="b2">RESERVE<small id="bk-what">COURT</small></div>
+    <p id="bk-line"></p>
+    <label>Household</label><input type="text" id="bk-house" placeholder="Name or address">
+    <button class="go-btn" id="bk-go">BOOK IT</button>
+    <div class="fine">Booked in your household&rsquo;s name.</div>
+  </div>
+</div>
+
+<div class="veil" id="veil">
+  <div class="gate">
+    <button class="close" id="gateclose" aria-label="Close">&times;</button>
+    <div class="b2">WILLOW BEND<small>OWNER LOGIN</small></div>
+    <p>Willow Bend site is for owners. Log in to reach documents, minutes, calendar and reservations.</p>
+    <label>Email</label><input type="email" placeholder="you@example.com">
+    <label>Password</label><input type="password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;">
+    <button class="go-btn">LOG IN</button>
+    <div class="fine">Owner accounts are created by management.<br>Locked out? Westgate Property Management &middot; 208-555-0142</div>
+  </div>
+</div>
+
+<script>
+if (window.matchMedia('(max-width:700px)').matches){
+  var _d=document.querySelector('.chdet'); if(_d) _d.removeAttribute('open');
+}
+
+var API=''; function get(p){return Promise.resolve([]);} /* demo: no live archive */
+function post(p,body){return Promise.resolve([{id:Date.now()}]);}
+function patch(p,body){return Promise.resolve([]);}
+
+var COURTS=[[1,'Pickleball 1'],[2,'Pickleball 2'],[3,'Bowling alley']];
+var HOURS=[8,9,10,11,13,14,15,16,17];
+var DAYN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+var MONN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+function chipTime(h){return (h%12||12)+':00';}
+function ampm(h){return (h%12||12)+':00'+(h<12?' am':' pm');}
+function niceDate(v){var d=new Date(v+'T12:00:00');return DAYN[d.getDay()]+', '+MONN[d.getMonth()]+' '+d.getDate();}
+
+var selCourt=1, selDate=iso(new Date()), selTime=null, taken={};
+function store(){try{return JSON.parse(localStorage.getItem('wb-res')||'[]')}catch(e){return[]}}
+function save(list){try{localStorage.setItem('wb-res',JSON.stringify(list))}catch(e){}}
+
+function drawCourts(){
+  document.getElementById('courts').innerHTML=COURTS.map(function(c){
+    if(c[2]) return '<a class="chip out" href="'+c[2]+'" target="_blank" rel="noopener">'+
+      c[1]+' <span class="ext">&#8599;</span></a>';
+    return '<span class="chip'+(c[0]===selCourt?' on':'')+'" data-c="'+c[0]+'">'+c[1]+'</span>';}).join('');
+  sel('#courts .chip[data-c]',function(el){selCourt=+el.getAttribute('data-c');selTime=null;refresh();});
+}
+function drawDays(){
+  var out='';
+  for(var i=0;i<7;i++){
+    var d=new Date(); d.setDate(d.getDate()+i); var v=iso(d);
+    out+='<span class="chip'+(v===selDate?' on':'')+'" data-d="'+v+'">'+
+      (i===0?'Today &middot; '+MONN[d.getMonth()]+' '+d.getDate():DAYN[d.getDay()]+' '+d.getDate())+'</span>';
+  }
+  document.getElementById('days').innerHTML=out;
+  sel('#days .chip',function(el){selDate=el.getAttribute('data-d');selTime=null;refresh();});
+}
+function drawTimes(){
+  document.getElementById('times').innerHTML=HOURS.map(function(h){
+    var t=('0'+h).slice(-2)+':00';
+    var isTaken=taken[selCourt+'@'+t];
+    return '<span class="chip'+(isTaken?' taken':(t===selTime?' on':''))+'" data-t="'+t+'">'+chipTime(h)+'</span>';
+  }).join('');
+  document.querySelectorAll('#times .chip').forEach(function(el){
+    if(el.classList.contains('taken'))return;
+    el.addEventListener('click',function(){selTime=el.getAttribute('data-t');drawTimes();drawBtn();});
+  });
+  drawBtn();
+}
+function drawBtn(){
+  var b=document.getElementById('bookbtn');
+  if(selTime){
+    var cn=COURTS.filter(function(c){return c[0]===selCourt})[0][1];
+    var today=selDate===iso(new Date());
+    b.className='bookbtn';
+    b.innerHTML='BOOK '+cn.toUpperCase()+' &middot; '+(today?'TODAY':niceDate(selDate).toUpperCase())+' '+chipTime(+selTime.slice(0,2))+' &rarr;';
+  }else{b.className='bookbtn off';b.textContent='PICK A TIME';}
+}
+function sel(q,fn){document.querySelectorAll(q).forEach(function(el){el.addEventListener('click',function(){fn(el)})});}
+function refresh(){
+  drawCourts();drawDays();
+  get('hoa_bookings?booking_date=eq.'+selDate+'&status=eq.confirmed&select=amenity_id,start_time').then(function(rows){
+    taken={};(rows||[]).forEach(function(b){taken[b.amenity_id+'@'+b.start_time.slice(0,5)]=1;});
+    drawTimes();
+  }).catch(function(){drawTimes();});
+}
+
+var bkveil=document.getElementById('bookveil');
+var _bb=document.getElementById('bookbtn');
+if(_bb) _bb.addEventListener('click',function(){
+  if(!selTime)return;
+  var cn=COURTS.filter(function(c){return c[0]===selCourt})[0][1];
+  document.getElementById('bk-what').textContent=cn.toUpperCase()+' COURT';
+  document.getElementById('bk-line').textContent=niceDate(selDate)+' at '+ampm(+selTime.slice(0,2))+', for one hour.';
+  bkveil.classList.add('on');
+  document.getElementById('bk-house').focus();
+});
+document.getElementById('bk-go').addEventListener('click',function(){
+  var house=document.getElementById('bk-house').value.trim();
+  if(!house)return;
+  var end=('0'+(+selTime.slice(0,2)+1)).slice(-2)+':00';
+  post('hoa_bookings',{amenity_id:selCourt,booking_date:selDate,start_time:selTime,end_time:end,household:house})
+    .then(function(r){
+      bkveil.classList.remove('on');
+      if(r.status===409){alert('That hour was just taken. The times refresh now.');refresh();return null;}
+      return r.json();
+    }).then(function(rows){
+      if(!rows||!rows[0])return;
+      var cn=COURTS.filter(function(c){return c[0]===selCourt})[0][1];
+      var list=store();
+      list.push({kind:'court',id:rows[0].id,what:cn,date:selDate,start:selTime});
+      save(list);selTime=null;refresh();drawMine();
+    });
+});
+document.getElementById('bookclose').addEventListener('click',function(){bkveil.classList.remove('on');});
+bkveil.addEventListener('click',function(ev){if(ev.target===bkveil)bkveil.classList.remove('on');});
+
+document.getElementById('clubform').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var body={event_date:document.getElementById('cf-date').value,
+    start_time:document.getElementById('cf-start').value,
+    end_time:document.getElementById('cf-end').value,
+    occasion:document.getElementById('cf-occ').value,
+    guests:document.getElementById('cf-guests').value||'Under 10',
+    household:document.getElementById('cf-house').value};
+  post('hoa_clubhouse_requests',body).then(function(r){return r.json();}).then(function(rows){
+    document.getElementById('cf-ok').classList.add('on');
+    if(rows&&rows[0]){
+      var list=store();
+      list.push({kind:'club',id:rows[0].id,what:'Clubhouse',date:body.event_date,start:body.start_time,end:body.end_time});
+      save(list);drawMine();
+    }
+    document.getElementById('clubform').reset();
+  });
+});
+
+function drawMine(){
+  var list=store();
+  var box=document.getElementById('mine');
+  if(!list.length){
+    box.innerHTML='<div class="r"><span class="d">Nothing booked yet &mdash; pick a court and time above.</span><span></span></div>';
+    return;
+  }
+  box.innerHTML=list.map(function(r,i){
+    var line='<b>'+r.what+'</b> &middot; '+niceDate(r.date)+' &middot; '+ampm(+r.start.slice(0,2));
+    if(r.kind==='club')line+='&ndash;'+ampm(+r.end.slice(0,2))+' &middot; Pending confirmation';
+    return '<div class="r"><span class="d">'+line+'</span><span class="c" data-i="'+i+'">Cancel</span></div>';
+  }).join('');
+  box.querySelectorAll('.c').forEach(function(el){
+    el.addEventListener('click',function(){
+      var i=+el.getAttribute('data-i'), r=store()[i];
+      var path=r.kind==='court'?'hoa_bookings?id=eq.'+r.id:'hoa_clubhouse_requests?id=eq.'+r.id;
+      patch(path,{status:'cancelled'}).then(function(){
+        var list=store();list.splice(i,1);save(list);drawMine();refresh();
+      });
+    });
+  });
+}
+
+refresh();drawMine();
+
+var veil=document.getElementById('veil');
+document.querySelectorAll('[data-gate]').forEach(function(el){
+  el.addEventListener('click',function(ev){ev.preventDefault();veil.classList.add('on');});
+});
+document.getElementById('gateclose').addEventListener('click',function(){veil.classList.remove('on');});
+veil.addEventListener('click',function(ev){if(ev.target===veil)veil.classList.remove('on');});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){veil.classList.remove('on');bkveil.classList.remove('on');}});
+</script>
+<script src="chrome.js"></script>
+</body>
+</html>

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Governance — Willow Bend HOA</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Willow Bend HOA">
+<meta property="og:title" content="Governance — Willow Bend HOA">
+<meta property="og:description" content="Documents, minutes, calendar and reservations for Willow Bend owners in Meridian, Idaho.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Governance — Willow Bend HOA">
+<meta name="twitter:description" content="Documents, minutes, calendar and reservations for Willow Bend owners in Meridian, Idaho.">
+<meta name="description" content="Documents, minutes, calendar and reservations for Willow Bend owners in Meridian, Idaho.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chrome.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:#EFEFEE;font-family:'Instrument Sans',sans-serif;color:#1C1F24;
+    display:flex;flex-direction:column;min-height:100vh;gap:clamp(28px,3vw,48px)}
+  a{color:#5A6B42} a:hover{color:#3A3D41}
+  .in{width:100%;max-width:1800px;margin:0 auto;padding-left:clamp(24px,3.4vw,64px);padding-right:clamp(24px,3.4vw,64px)}
+  .wrap{width:100%;max-width:1800px;margin:auto;background:#F7F7F6;flex:0 0 auto;box-shadow:none}
+  .wrap .in{max-width:none}
+
+  .topbar{background:#1C1F24}
+  .topbar .in{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
+  .navr{display:flex;align-items:center;gap:clamp(16px,2.2vw,36px);font-size:13px;letter-spacing:.1em;color:#C5C6C8;font-weight:500;flex-wrap:wrap}
+  .navr a{color:#C5C6C8;text-decoration:none}
+  .navr a:hover{color:#F7F7F6}
+  .navr a.here{color:#F7F7F6;font-weight:700}
+  .login{background:rgba(251,249,243,.1);border:1px solid rgba(251,249,243,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    color:#F7F7F6;padding:10px 22px;font-weight:600;white-space:nowrap;cursor:pointer}
+  .login:hover{background:rgba(251,249,243,.18)}
+
+  .pagehead .in{display:flex;align-items:baseline;justify-content:space-between;gap:48px;padding-top:28px;padding-bottom:22px;flex-wrap:wrap}
+  .pagehead h1{margin:0;font-size:34px;font-weight:700;letter-spacing:-.02em;color:#3A3D41}
+  .pagehead .sub{font-size:13px;color:#5C5F63}
+
+  .band{padding-top:34px;padding-bottom:34px}
+  .band .in{display:grid;grid-template-columns:260px 1fr;gap:56px;align-items:start}
+  @media(max-width:980px){.band .in{grid-template-columns:1fr;gap:18px}}
+  .page > .band + .band{border-top:1px solid #DCD5C4}
+  .lab{font-size:12px;letter-spacing:.18em;color:#8A8D91;font-weight:600}
+  .lab.dk{color:#5C5F63}
+  .lab.lt{color:#A8AAAD}
+  .labsub{font-size:12px;color:#8A8D91;margin-top:10px;line-height:1.6}
+
+  .boardband{padding-top:52px !important;padding-bottom:52px !important}
+  .board2{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+  @media(max-width:900px){.board2{grid-template-columns:1fr}}
+  .brow{padding:16px 2px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:3px 16px;border-top:1px solid #D8D8D6}
+  .brow.first{border-top:0}
+  @media(max-width:900px){.brow.first{border-top:1px solid #D8D8D6}.brow.vfirst{border-top:0}}
+  .brow .n{font-size:14.5px;font-weight:700;color:#3A3D41}
+  /* Officer title sits under the name; every row keeps the slot so the
+     rows stay level across directors with and without an office. */
+  .brow .n{display:flex;flex-direction:column;gap:3px}
+  .brow .role{font-weight:500;font-size:12.5px;color:#8A8D91;min-height:16px}
+  .biofold{grid-column:1/-1;margin-top:3px;max-width:540px}
+  .biofold summary{display:inline-flex;align-items:center;gap:7px;list-style:none;cursor:pointer;
+    color:#C5C6C8;font-size:10.5px;font-weight:700;letter-spacing:.14em;line-height:1.6}
+  .biofold summary::-webkit-details-marker{display:none}
+  .biofold summary::after{content:'+';font-size:13px;letter-spacing:0}
+  .biofold[open] summary::after{content:'\2212'}
+  .biofold p{margin:9px 0 3px;color:#C5C6C8;font-size:12.5px;font-weight:400;line-height:1.65}
+  .biofold a{display:inline-block;margin-top:7px;color:#C5C6C8;font-size:11.5px;font-weight:700;
+    text-underline-offset:3px}
+  /* Column heads, so the dates read as board terms. */
+  .bhrow{display:flex;justify-content:space-between;gap:16px;padding:0 2px 8px;
+    font-size:10.5px;letter-spacing:.14em;font-weight:700}
+  .bhrow .bd{color:#A8AAAD}
+  .bhrow .bt{color:#8A8D91}
+  @media(max-width:900px){.bhrow:nth-of-type(2){display:none}}
+  .brow .t{font-size:12.5px;color:#8A8D91;text-align:right;white-space:nowrap;line-height:1.55}
+  /* Two cards, each holding its own line. */
+  .boardfoot{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+  @media(max-width:700px){.boardfoot{grid-template-columns:1fr}}
+  .bfcard{background:#F7F7F6;border:1px solid #D8D8D6;padding:18px 20px 16px;
+    display:flex;flex-direction:column;gap:4px}
+  .bfk{font-size:10.5px;letter-spacing:.16em;font-weight:700;color:#8A8D91}
+  .bfv{font-size:15px;font-weight:700;color:#3A3D41;margin-top:4px;line-height:1.3}
+  .bfm{font-size:12.5px;color:#8A8D91}
+  .bfa{font-size:13px;font-weight:700;text-decoration:none;color:#5A6B42;margin-top:10px;
+    min-height:24px;display:inline-block}
+  .bfa:hover{color:#3A3D41}
+  .srcnote{font-size:12px;color:#8A8D91;margin-top:16px;line-height:1.6}
+  /* The board sits on the umber of the header and footer, so the type flips */
+  .boardband .lab{color:#A8AAAD}
+  .boardband .labsub{color:#A9A294}
+  .boardband .brow{border-top-color:rgba(251,249,243,.16)}
+  @media(max-width:900px){.boardband .brow.first{border-top-color:rgba(251,249,243,.16)}}
+  .boardband .brow .n{color:#F7F7F6}
+  .boardband .brow .role{color:#A8AAAD}
+  .boardband .brow .t{color:#A9A294}
+  /* On the umber band the cards read as inset panels. */
+  .boardband .bfcard{background:rgba(251,249,243,.055);border-color:rgba(251,249,243,.16)}
+  .boardband .bfk{color:#A8AAAD}
+  .boardband .bfv{color:#F7F7F6}
+  .boardband .bfm{color:#A8AAAD}
+  .boardband .bfa{color:#C5C6C8}
+  .boardband .bfa:hover{color:#F7F7F6}
+  .boardband .srcnote{color:#9A9386}
+  .accband .lab{color:#A8AAAD}
+  .accband .labsub{color:#A8AAAD}
+  .acc2{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+  @media(max-width:700px){.acc2{grid-template-columns:1fr;gap:0}}
+  .accrow{padding:15px 2px;border-top:1px solid rgba(251,249,243,.17);color:#F7F7F6;
+    font-size:14.5px;font-weight:700}
+  .accrow.first{border-top:0}
+  @media(max-width:700px){.accrow.first{border-top:1px solid rgba(251,249,243,.17)}.accrow.vfirst{border-top:0}}
+  .accactions{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;padding-top:16px;
+    border-top:1px solid rgba(251,249,243,.17)}
+  .accactions a{color:#C5C6C8;font-size:12.5px;font-weight:700;text-underline-offset:3px}
+  .accactions a:hover{color:#F7F7F6}
+  .accsource{margin:12px 0 0;color:#9FA992;font-size:11.5px;line-height:1.6}
+  .accsource a{color:#C5C6C8;text-underline-offset:3px}
+  .finbtn{display:inline-flex;align-items:center;min-height:42px;padding:10px 15px;
+    background:#3A3D41;color:#F7F7F6;text-decoration:none;font-size:12.5px;font-weight:700;letter-spacing:.03em}
+  .finbtn:hover{background:#5A6B42;color:#F7F7F6}
+
+  /* The titles sit flush against their separators with no whitespace between,
+     so the row needs explicit break points: each item is a flex child. */
+  .doclinks{display:flex;flex-wrap:wrap;align-items:baseline;line-height:2.2;padding-top:2px}
+  .doclinks a{font-size:15px;font-weight:700;color:#3A3D41;text-decoration:underline;
+    text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:#A8AAAD}
+  .doclinks a:hover{color:#5A6B42;text-decoration-color:#5A6B42}
+  .doclinks .dot{color:#8A8D91;margin:0 14px}
+
+  /* Spending and voting: the thresholds set out plainly, with the section
+     of the covenant each one comes from. */
+  .svband .lab{color:#5C5F63}
+  .svband .labsub{color:#5C5F63}
+  .sv{max-width:none}
+  .scope{background:#F7F7F6;border-left:3px solid #3A3D41;padding:20px 22px;margin:4px 0 26px}
+  .scope-h{font-size:10.5px;letter-spacing:.16em;font-weight:700;color:#5C5F63;margin-bottom:9px}
+  .scope p{margin:0;font-size:14.5px;line-height:1.6;color:#1C1F24}
+  .scope .scope-b{margin-top:12px;padding-top:12px;border-top:1px solid #D8D8D6;
+    font-size:13.5px;color:#5C5F63}
+  .scope a{display:inline-block;margin-top:10px;color:#3A3D41;font-weight:700;
+    text-decoration:underline;text-underline-offset:4px;text-decoration-color:#A8AAAD;
+    white-space:nowrap;padding:6px 0;min-height:34px}
+  .scope a:hover{color:#1C1F24}
+
+  /* One spacing scale for the whole section, so the parts group: the badge
+     belongs to its heading, the citation belongs to the block it labels,
+     and each rule sits well clear of the next. */
+  .svq{background:#F7F7F6;border-left:3px solid #3A3D41;padding:18px 22px;margin:0;
+    font-size:15px;line-height:1.7;color:#1C1F24}
+  .svq b{font-weight:700}
+  .svq .svq-p{display:block;margin-top:14px}
+  .svcite{font-size:11.5px;letter-spacing:.1em;line-height:1.6;font-weight:700;
+    color:#5C5F63;margin:24px 0 9px}
+  .svcite:last-child{margin-bottom:0}
+  .svgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;margin-top:6px}
+  @media(max-width:860px){.svgrid{grid-template-columns:1fr;gap:0}}
+  .svbox{border-top:1px solid #C5C6C8;padding:26px 0 30px}
+  .svbox h3{margin:0 0 12px;font-size:17px;line-height:1.35;font-weight:700;color:#1C1F24;
+    letter-spacing:-.01em}
+  .svbox .who{display:inline-block;font-size:10.5px;letter-spacing:.14em;
+    font-weight:700;padding:6px 11px;border:1px solid #3A3D41;color:#3A3D41}
+  .svbox p{margin:18px 0 0;font-size:14.5px;line-height:1.7;color:#3F3B33}
+  .svlist{margin:22px 0 0;padding:0;list-style:none}
+  .svlist li{position:relative;padding:0 0 11px 20px;font-size:14px;line-height:1.6;color:#3F3B33}
+  .svlist li::before{content:'';position:absolute;left:0;top:8px;width:6px;height:6px;
+    background:#3A3D41;border-radius:50%}
+  .svnote{margin-top:22px;font-size:13px;line-height:1.65;color:#5C5F63}
+  .svnote a{color:#3A3D41;font-weight:700;text-decoration:underline;text-underline-offset:3px;
+    text-decoration-color:#A8AAAD}
+  .svnote a:hover{text-decoration-color:#3A3D41}
+  /* Each title stays whole; the row wraps between items. */
+  .doclinks a{white-space:nowrap}
+  .doclinks .dot{margin:0 12px}
+
+  .mincard{background:#F7F7F6;padding:16px 22px;display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:16px;flex-wrap:wrap}
+  .mincard .ti{font-size:16px;font-weight:700;color:#3A3D41}
+  .mincard .meta{font-size:12.5px;color:#5C5F63}
+  .mincard .meta a{font-weight:600;text-decoration:none}
+  .years{line-height:2}
+  .years a,.years .off,.years .dot{display:inline-block}
+  .years a{font-size:13.5px;font-weight:600;color:#5A6B42;text-decoration:none}
+  .years .off{font-size:13.5px;font-weight:600;color:#C5C6C8;cursor:default}
+  .years .dot{color:#C5C6C8;margin:0 10px}
+  .yearnote{font-size:12px;color:#8A8D91;margin-top:8px}
+  .finbtn{margin-top:16px}
+
+  .fin2{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+  @media(max-width:900px){.fin2{grid-template-columns:1fr}}
+  .frow{padding:11px 2px;display:flex;justify-content:space-between;align-items:baseline;gap:24px;border-top:1px solid #5C5F63}
+  .frow.first{border-top:0}
+  @media(max-width:900px){.frow.first{border-top:1px solid #5C5F63}.frow.vfirst{border-top:0}}
+  .frow .l{font-size:13px;color:#A8AAAD}
+  .frow .v{font-size:14px;font-weight:600;color:#F7F7F6;text-align:right}
+  .frow .v a{color:#F7F7F6;text-decoration:underline;text-underline-offset:3px}
+
+  .stats3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+  .s3{background:#F7F7F6;padding:20px 22px}
+  .s3 .b{font-size:24px;font-weight:700;color:#3A3D41;letter-spacing:-.01em}
+  .s3 .l{font-size:12.5px;color:#5C5F63;margin-top:5px}
+  .foot{background:#1C1F24;color:#C5C6C8}
+  .foot .in{display:flex;align-items:center;justify-content:space-between;gap:48px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
+  .contact-btn{display:inline-flex;align-items:center;gap:16px;background:rgba(251,249,243,.08);border:1px solid rgba(251,249,243,.3);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#F7F7F6;font-size:12.5px;letter-spacing:.06em;padding:10px 22px;
+    white-space:nowrap;text-decoration:none;cursor:pointer}
+  .contact-btn:hover{background:rgba(251,249,243,.18);border-color:rgba(251,249,243,.55)}
+  .foot .right{text-align:right;font-size:12px;line-height:1.6;margin-left:auto}
+
+  .veil{position:fixed;inset:0;background:rgba(28,31,36,.6);backdrop-filter:blur(3px);
+    display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+  .veil.on{display:flex}
+  .gate{background:#F7F7F6;max-width:420px;width:100%;padding:38px 36px;box-shadow:0 40px 80px -20px rgba(0,0,0,.5)}
+  .gate .b2{font-size:19px;font-weight:700;letter-spacing:.02em;color:#3A3D41}
+  .gate .b2 small{display:block;font-size:10px;letter-spacing:.3em;color:#8A8D91;font-weight:600;margin-top:6px}
+  .gate p{font-size:13.5px;color:#5C5F63;margin:14px 0 4px;line-height:1.55}
+  .gate label{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;margin:18px 0 7px}
+  .gate input{width:100%;padding:12px 14px;font:400 15px/1.3 'Instrument Sans',sans-serif;border:1px solid #D8D8D6;background:#fff;outline:none}
+  .gate input:focus{border-color:#5A6B42}
+  .gate .go-btn{width:100%;margin-top:24px;padding:15px;font:700 14px/1 'Instrument Sans',sans-serif;letter-spacing:.06em;color:#fff;background:#5A6B42;border:0;cursor:pointer}
+  .gate .go-btn:hover{background:#3A3D41}
+  .gate .fine{font-size:12.5px;color:#5C5F63;margin-top:16px;text-align:center;line-height:1.6}
+  .gate .close{float:right;border:0;background:none;font-size:20px;cursor:pointer;color:#5C5F63}
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="in">
+      <a class="brand" href="index.html">WILLOW BEND HOA</a>
+      <div class="navr">
+      <a href="about.html">ABOUT</a><a href="governance.html" class="on">GOVERNANCE</a><a href="meetings.html">MINUTES</a><a href="calendar.html">CALENDAR</a><a href="reservations.html">RESERVATIONS</a><a href="current.html">NEWS &amp; NOTICES</a><a href="finances.html">FINANCIALS</a>
+      <a class="login" href="login.html">OWNER LOGIN</a>
+    </div>
+      <button class="burger" id="burger" aria-label="Open menu">MENU</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="pagehead">
+      <div class="in">
+        <h1>Governance</h1>
+        <span class="sub">Board, documents, and how Willow Bend is run.</span>
+      </div>
+    </div>
+
+    <div class="band boardband" style="background:#1C1F24;">
+      <div class="in">
+        <div><div class="lab">BOARD</div>
+          <div class="labsub">Five directors, elected to three-year terms. Three seats are on the December ballot.</div></div>
+        <div>
+          <div class="board2">
+            <div class="bhrow"><span class="bd">Director</span><span class="bt">Term</span></div>
+            <div class="bhrow"><span class="bd">Director</span><span class="bt">Term</span></div>
+            <div class="brow first vfirst"><div class="n">Priya Shah<span class="role">President &middot; since 2024</span></div><span class="t">Dec 2024 &ndash; Dec 2027</span><details class="biofold"><summary>BIO</summary><p>Shah is a civil engineer with Jacobs in Boise. She moved to Willow Bend in 2016 and chaired the landscape committee before joining the board. Her 2024 statement emphasized finishing the reserve study cycle and keeping dues predictable.<br><a href="view.html?d=17-candidate-statements-2026.html">Candidate statements &rarr;</a></p></details></div>
+            <div class="brow first"><div class="n">Marcus Hale<span class="role">Vice President</span></div><span class="t">Dec 2024 &ndash; Dec 2027</span><details class="biofold"><summary>BIO</summary><p>Hale owns a small commercial-property firm in Meridian. A Phase 2 owner since 2011, he served on the ACC from 2019 to 2023. He asked to keep the private roads on a ten-year overlay schedule rather than a single replacement.<br><a href="view.html?d=17-candidate-statements-2026.html">Candidate statements &rarr;</a></p></details></div>
+            <div class="brow"><div class="n">Ellen Marsh<span class="role">Treasurer &middot; on the ballot</span></div><span class="t">Dec 2023 &ndash; Dec 2026</span><details class="biofold"><summary>BIO</summary><p>Marsh is a CPA at a Treasure Valley accounting firm. She has lived at Lot 118 since 2014. She is running for a second term and has asked owners to keep the reserve contribution at 18 percent of the operating budget.<br><a href="view.html?d=17-candidate-statements-2026.html">2026 candidate statement &rarr;</a></p></details></div>
+            <div class="brow"><div class="n">Dan Okafor<span class="role">Secretary &middot; on the ballot</span></div><span class="t">Dec 2023 &ndash; Dec 2026</span><details class="biofold"><summary>BIO</summary><p>Okafor teaches at Boise State and has lived in Phase 3 since 2018. He organized the 2025 playground resurfacing and wants the board to publish quarterly financials in plain language.<br><a href="view.html?d=17-candidate-statements-2026.html">2026 candidate statement &rarr;</a></p></details></div>
+            <div class="brow"><div class="n">Sue Lindqvist<span class="role">Director &middot; on the ballot</span></div><span class="t">Dec 2023 &ndash; Dec 2026</span><details class="biofold"><summary>BIO</summary><p>Lindqvist retired from St. Luke&rsquo;s administration. A Phase 1 owner since 2007, she has served two prior terms. She is running again on pool hours, the landscape contract, and keeping the annual meeting in February.<br><a href="view.html?d=17-candidate-statements-2026.html">2026 candidate statement &rarr;</a></p></details></div>
+          </div>
+          <div class="boardfoot">
+            <div class="bfcard">
+              <div class="bfk">NEXT ELECTION</div>
+              <div class="bfv">Ballots due December 30</div>
+              <div class="bfm">Four candidates · three seats</div>
+              <a class="bfa" href="election.html">How to run &rarr;</a>
+            </div>
+            <div class="bfcard">
+              <div class="bfk">MANAGEMENT</div>
+              <div class="bfv">Westgate</div>
+              <div class="bfm">Boise, Idaho</div>
+              <a class="bfa" href="mailto:manager@willowbendhoa.org">Contact &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="band accband" style="background:#3A3D41;">
+      <div class="in">
+        <div id="acc"><div class="lab">ACC MEMBERS</div>
+          <div class="labsub">Board-appointed committee.<br>Three to five members.</div></div>
+        <div>
+          <div class="acc2">
+            <div class="accrow first vfirst">Lena Ortiz</div>
+            <div class="accrow first">Tom Bridger</div>
+            <div class="accrow">Amira Cole</div>
+            <div class="accrow">Wes Park</div>
+          </div>
+          <div class="accactions">
+            <a href="architectural.html">ACC review process &rarr;</a>
+            <a href="about.html#acc-process">FAQ: ACC approval process &rarr;</a>
+          </div>
+          <p class="accsource">Appointed by the board, March 2025. See the <a href="view.html?d=13-minutes-annual-2026-02-10.html">annual meeting minutes</a> and the <a href="view.html?d=07-design-guidelines-2019.html">design guidelines</a>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="band" style="background:#F7F7F6;">
+      <div class="in">
+        <div id="docs"><div class="lab">DOCUMENTS &amp; CONTRACTS</div>
+          <div class="labsub">Open in browser.</div></div>
+        <div class="doclinks">
+          <a href="view.html?d=01-ccrs-2006.html">CC&amp;Rs</a><span class="dot">&middot;</span><a href="view.html?d=02-amendment-2011.html">First Amendment</a><span class="dot">&middot;</span><a href="view.html?d=05-bylaws-2019.html">Bylaws</a><span class="dot">&middot;</span><a href="view.html?d=06-articles-2006.html">Articles</a><span class="dot">&middot;</span><a href="view.html?d=19-plat-2004.html">2004 Plat</a><span class="dot">&middot;</span><a href="view.html?d=07-design-guidelines-2019.html">Design Guidelines</a><span class="dot">&middot;</span><a href="view.html?d=08-rules-2024.html">Rules</a><span class="dot">&middot;</span><a href="view.html?d=09-acc-appeal-2019.html">ACC Notice &amp; Appeal</a><span class="dot">&middot;</span><a href="view.html?d=16-landscape-rfp-2026.html">Landscape RFP 2027</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="band" style="background:#EFEFEE;">
+      <div class="in">
+        <div><div class="lab dk">FINANCIAL RECORDS</div>
+          <div class="labsub">Balances reported to owners<br>at the annual meeting.</div></div>
+        <div>
+          <div class="stats3">
+            <div class="s3"><div class="b">$890,400</div><div class="l">Capital reserve &middot; 62% funded</div></div>
+            <div class="s3"><div class="b">$186,420</div><div class="l">Operating account</div></div>
+            <div class="s3"><div class="b">$42,150</div><div class="l">ACC deposits</div></div>
+            <div class="s3"><div class="b">$18,600</div><div class="l">Landscape escrow</div></div>
+          </div>
+          <div class="yearnote">As of 30 November 2025. 2026 budget adopted, dues held at $285 a quarter.
+          </div>
+          <a class="finbtn" href="finances.html">VIEW ALL FINANCIALS &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="band" style="background:#3A3D41;">
+      <div class="in">
+        <div><div class="lab lt">FINANCES &amp; DUES</div></div>
+        <div class="fin2">
+          <div class="frow first vfirst"><span class="l">Dues</span><span class="v">$285 / Quarter</span></div>
+          <div class="frow"><span class="l">How to Pay</span><span class="v">Westgate bills owners directly &middot; due in 30 days</span></div>
+          
+        </div>
+      </div>
+    </div>
+
+    <div class="band svband" style="background:#EFEFEE;">
+      <div class="in">
+        <div><div class="lab">SPENDING &amp; VOTING</div>
+          <div class="labsub">Property the Association owns.<br>Who decides, and when owners vote.</div></div>
+        <div class="sv">
+
+          <div class="scope">
+            <div class="scope-h">WHAT THIS COVERS</div>
+            <p><b>Association Property</b> is defined in Article I as &ldquo;all real and personal property
+            in which the Association holds any right, title, or interest, including easement rights along
+            the willow corridor.&rdquo; Section 6.04 names the swimming pool and spa, the pickleball courts,
+            the bowling alley, the playground, the linear park, mail kiosks, and any and all Association roads, streets
+            and rights of way.</p>
+            <p class="scope-b">Work on your own lot &mdash; painting, re-roofing, decks, additions,
+            landscaping, tree removal &mdash; follows a separate path through the Architectural Control
+            Committee. <a href="architectural.html">Architectural Review &rarr;</a></p>
+          </div>
+
+          <div class="svgrid">
+            <div class="svbox">
+              <h3>The Association</h3>
+              <span class="who">EVERY OWNER</span>
+              <p>A nonprofit Idaho corporation. Every owner is a member of it by virtue of owning a
+              lot, and each lot carries one vote.</p>
+              <div class="svcite">SECTIONS 6.01 A &middot; 6.02 A &middot; 6.03 A</div>
+            </div>
+            <div class="svbox">
+              <h3>The Board</h3>
+              <span class="who">FIVE DIRECTORS</span>
+              <p>The Board of Directors of the Master Association, elected by the members.</p>
+              <div class="svcite">ARTICLE I, DEFINITIONS</div>
+            </div>
+          </div>
+
+          <div class="svbox">
+            <h3>Yearly Assessments</h3>
+            <span class="who">THE BOARD DECIDES</span>
+            <div class="svcite">SECTION 10.02 YEARLY ESTIMATES OF ASSESSMENTS &middot; SECTION 10.03 PAYMENT OF ASSESSMENTS</div>
+            <div class="svq">At least thirty days before each fiscal year the Board estimates the
+            year&rsquo;s expenses, including replacement reserves for streets, the pool, courts, bowling alley, playground,
+            irrigation and the willow-corridor park. A sum sufficient to cover it is assessed equally
+            on every lot. Should that sum prove inadequate, the Association may levy a further
+            assessment at any time, equally on every lot.
+            <span class="svq-p">Section 10.03 makes Assessments payable in equal monthly instalments,
+            or in whatever manner the Board designates. Willow Bend bills quarterly.</span></div>
+          </div>
+
+          <div class="svbox">
+            <h3>Construction or demolition on Association property, over $75,000</h3>
+            <span class="who">51% OF VOTES CAST</span>
+            <div class="svcite">SECTION 6.05 M &middot; CONSTRUCTION AND ASSOCIATION PROPERTY &middot; PAGE 22</div>
+            <div class="svq">The Association may, with the approval of the Architectural Control
+            Committee, construct new Improvements or additions to the Association Properties or demolish
+            existing Improvements; provided that in the case of any Improvements, additions or demolition
+            (<b>other than maintenance or repairs to existing Improvements</b>) involving a total
+            expenditure in excess of Seventy-Five Thousand and No/100ths Dollars ($75,000.00) the consent
+            of <b>fifty-one percent (51%) of the voting power of the members voting in person or by proxy
+            at a regular or special meeting called for that purpose</b> shall first be obtained. The
+            Association shall levy a special Assessment on all Owners for the cost of such work.</div>
+            <ul class="svlist">
+              <li>The vote belongs to the owners. The Board cannot approve such work on its own.</li>
+              <li>Consent comes first, before the work.</li>
+              <li>Maintenance and repairs to existing improvements sit outside this, at any cost.</li>
+            </ul>
+          </div>
+
+          <div class="svbox">
+            <h3>Selling, dedicating or borrowing against Association property</h3>
+            <span class="who">66&#8532;% OF ALL OWNERS, IN WRITING</span>
+            <div class="svcite">SECTION 6.05 N &middot; CONVEYANCE OF ASSOCIATION PROPERTY &middot; AS REPLACED BY THE FIRST AMENDMENT, 12 MARCH 2011</div>
+            <div class="svq">The Association shall not convey, exchange, dedicate, transfer or encumber
+            Association Property without the prior written consent of not less than <b>sixty-seven
+            percent (67%) of the Owners of Lots in Willow Bend</b>, including without
+            limitation the following: (1) Any Association amenity and right or license to use Association
+            Common Area facilities, including without limitation, the swimming pool, pickleball courts,
+            bowling alley, playground and willow corridor; (2) Any Association real property of any nature, including without
+            limitation, <b>any and all Association roads, streets and rights of way</b>; and (3) Any
+            portion of the Common Areas, including without limitation the irrigation easement
+            described in Section 7.04.</div>
+            <ul class="svlist">
+              <li>A higher bar than the $75,000 rule: sixty-seven percent of <b>all</b> owners, in writing,
+                rather than a majority of those who turn up to vote.</li>
+              <li>Four narrow exceptions cover personal property alone: work already in the year&rsquo;s
+                estimate; items independently appraised at $25,000 or less a year in total; immediate
+                repair of property damaged by an unanticipated event where there is too little time to
+                obtain consent; and the temporary maintenance easements in Sections 7.06 to 7.08.</li>
+              <li>The amendment states that it supersedes anything in the Master Declaration that
+                conflicts with it, naming Sections 6.05 C, 6.05 M, 8.01 D and 8.01 E.</li>
+            </ul>
+          </div>
+
+          <div class="svbox">
+            <h3>Changing the assessment rules</h3>
+            <span class="who">75% OF OWNERS</span>
+            <div class="svcite">SECTION 10.04 &middot; AMENDMENTS</div>
+            <div class="svq">Amendments to Article X, which governs funds and assessments, take effect
+            only on the written consent of seventy-five percent of the owners in Willow Bend.</div>
+          </div>
+
+          <p class="svnote"><b>Improvement</b> is defined in Article I as &ldquo;all structures and
+          appurtenances thereto of every type and kind, including but not limited to buildings,
+          outbuildings, garages, carports, roads, road surfaces, driveways, parking areas, fences,
+          screening walls, retaining walls, stairs, decks, landscaping, hedges, windbreaks, plantings,
+          planted trees and shrubs&hellip; pools, recreational structures and fencing, water amenities,
+          pipes flood control devices&hellip;&rdquo; The same word covers work on a private lot, which
+          the Architectural Control Committee handles. Quoted from the Master Declaration of Covenants, Conditions and Restrictions of Willow Bend. Read them in full under
+          <a href="#docs">Documents &amp; Contracts</a> above.</p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="in">
+      <a href="contact.html" class="contact-btn"><span style="font-weight:500;color:#C5C6C8;">NEED SOMETHING?</span><span style="font-weight:700;text-decoration:underline;text-underline-offset:3px;">CONTACT US &rarr;</span></a>
+      <div class="right">
+        <div>&copy; 2026 Willow Bend HOA</div>
+        <div style="opacity:.75;">This site is for Willow Bend owners.</div>
+      </div>
+    </div>
+  </div>
+
+<div class="veil" id="veil">
+  <div class="gate">
+    <button class="close" id="gateclose" aria-label="Close">&times;</button>
+    <div class="b2">WILLOW BEND<small>OWNER LOGIN</small></div>
+    <p>Willow Bend site is for owners. Log in to reach documents, minutes, calendar and reservations.</p>
+    <label>Email</label><input type="email" placeholder="you@example.com">
+    <label>Password</label><input type="password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;">
+    <button class="go-btn">LOG IN</button>
+    <div class="fine">Owner accounts are created by management.<br>Locked out? Westgate Property Management &middot; 208-555-0142</div>
+  </div>
+</div>
+
+<script>
+var API=''; function get(p){return Promise.resolve([]);} /* demo: no live archive */
+
+get('hoa_documents?category=eq.minutes&order=doc_date.desc.nullslast&select=year,url').then(function(rows){
+  if(!rows||!rows.length)return;
+  var byYear={};
+  rows.forEach(function(r){if(r.year&&!byYear[r.year])byYear[r.year]=r.url;});
+  var out=[];
+  for(var y=2026;y>=2015;y--){
+    // 2023–2026 stay grey because official annual minutes are unavailable. 2020 keeps the board summary.
+    out.push((y<=2022&&byYear[y])?'<a href="'+byYear[y]+'" target="_blank" rel="noopener">'+y+'</a>':'<span class="off">'+y+'</span>');
+  }
+  document.getElementById('years').innerHTML=out.join('<span class="dot">&middot;</span>');
+}).catch(function(){});
+
+var veil=document.getElementById('veil');
+document.querySelectorAll('[data-gate]').forEach(function(el){
+  el.addEventListener('click',function(ev){ev.preventDefault();veil.classList.add('on');});
+});
+document.getElementById('gateclose').addEventListener('click',function(){veil.classList.remove('on');});
+veil.addEventListener('click',function(ev){if(ev.target===veil)veil.classList.remove('on');});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape')veil.classList.remove('on');});
+</script>
+<script src="chrome.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document — Willow Bend HOA</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Fictional Willow Bend governing documents, minutes, and financial records.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chrome.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#EFEFEE;font-family:'Instrument Sans',sans-serif;color:#1C1F24}
+a{color:#5A6B42} a:hover{color:#3A3D41}
+.in{width:100%;max-width:1800px;margin:0 auto;padding-left:clamp(24px,3.4vw,64px);padding-right:clamp(24px,3.4vw,64px)}
+.topbar{background:#1C1F24}
+.topbar .in{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
+.navr{display:flex;align-items:center;gap:clamp(16px,2.2vw,36px);font-size:13px;letter-spacing:.1em;color:#C5C6C8;font-weight:500;flex-wrap:wrap}
+.navr a{color:#C5C6C8;text-decoration:none}
+.login{background:rgba(251,252,253,.1);border:1px solid rgba(251,252,253,.35);color:#F7F7F6;padding:10px 22px;font-weight:600;text-decoration:none}
+.wrap{width:min(calc(100vw - 2*var(--rail,10vw)),900px);max-width:900px;margin:0 auto;background:#F7F7F6;box-shadow:none}
+.sheet{padding:48px clamp(24px,4vw,56px) 64px}
+.k{font-size:11px;letter-spacing:.18em;font-weight:700;color:#5A6B42}
+h1{margin:10px 0 8px;font-size:28px;line-height:1.15;color:#3A3D41}
+.meta{font-size:13.5px;color:#5C5F63;margin-bottom:28px}
+.sheet p,.sheet li{font-size:15px;line-height:1.7}
+.sheet h2{margin:28px 0 10px;font-size:16px;letter-spacing:.04em;color:#3A3D41}
+.sheet table{width:100%;border-collapse:collapse;margin:16px 0 24px;font-size:14px}
+.sheet th,.sheet td{border-top:1px solid #D8D8D6;padding:10px 8px;text-align:left}
+.sheet th{font-size:11px;letter-spacing:.12em;color:#5A6B42}
+.foot{background:#1C1F24;color:#C5C6C8}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="in">
+      <a class="brand" href="index.html">WILLOW BEND HOA</a>
+      <nav class="navr">
+        <a href="about.html">ABOUT</a><a href="governance.html">GOVERNANCE</a><a href="meetings.html">MINUTES</a><a href="calendar.html">CALENDAR</a><a href="reservations.html">RESERVATIONS</a><a href="current.html">NEWS &amp; NOTICES</a><a href="finances.html">FINANCIALS</a>
+        <a class="login" href="login.html">OWNER LOGIN</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Open menu">MENU</button>
+    </div>
+  </header>
+  <main class="wrap"><article class="sheet" id="sheet"></article></main>
+  <footer class="foot"><div class="in"></div></footer>
+<script>
+var MAP = {
+  ccrs:'view.html?d=01-ccrs-2006.html',
+  'amendment-1':'view.html?d=02-amendment-2011.html',
+  bylaws:'view.html?d=05-bylaws-2019.html',
+  articles:'view.html?d=06-articles-2006.html',
+  'plat-2004':'view.html?d=19-plat-2004.html',
+  'design-guidelines':'view.html?d=07-design-guidelines-2019.html',
+  rules:'view.html?d=08-rules-2024.html',
+  'acc-appeal':'view.html?d=09-acc-appeal-2019.html',
+  nominations:'view.html?d=10-nominations-2026.html',
+  'agenda-2026-12-02':'view.html?d=11-agenda-2026-12-02.html',
+  'minutes-2026-11-04':'view.html?d=12-minutes-2026-11-04.html',
+  'minutes-2026-02-10':'view.html?d=13-minutes-annual-2026-02-10.html',
+  'newsletter-2026-11':'view.html?d=14-newsletter-2026-11.html',
+  'budget-2026':'view.html?d=15-budget-2026.html',
+  'landscape-rfp':'view.html?d=16-landscape-rfp-2026.html',
+  'balance-2025':'view.html?d=20-balance-2025-11.html',
+  'bio-marsh':'view.html?d=17-candidate-statements-2026.html',
+  'bio-okafor':'view.html?d=17-candidate-statements-2026.html',
+  'bio-lindqvist':'view.html?d=17-candidate-statements-2026.html',
+  'bio-thorne':'view.html?d=17-candidate-statements-2026.html',
+  'bio-shah':'view.html?d=17-candidate-statements-2026.html',
+  'bio-hale':'view.html?d=17-candidate-statements-2026.html',
+  'minutes-2025-03':'view.html?d=13-minutes-annual-2026-02-10.html',
+  archive:'view.html?d=INDEX.html'
+};
+var _id = new URLSearchParams(location.search).get('id') || 'ccrs';
+if (MAP[_id]) { location.replace(MAP[_id]); }
+var DOCS = {
+  ccrs:{k:'MASTER DECLARATION',t:'Covenants, Conditions and Restrictions of Willow Bend',m:'Recorded 14 June 2006 · Ada County Instrument 106221440 · fictional',h:'<p>This Master Declaration establishes Willow Bend Homeowners Association, Inc., an Idaho nonprofit corporation, as the association of every owner of a lot in the Willow Bend plat, Ada County, Idaho.</p><h2>Article I — Property</h2><p>Association Property includes the clubhouse, swimming pool and spa, pickleball courts, bowling alley, playground, mail kiosks, common-area irrigation, the twelve-acre linear park along the willow corridor, and all Association roads, streets and rights of way.</p><h2>Article VI — The Association</h2><p>Every owner is a member. Each lot carries one vote. Five directors serve three-year terms. Section 6.03 requires the nomination list to be certified before the election packet mails.</p><h2>Article X — Assessments</h2><p>The Board estimates yearly expenses, including reserves, at least thirty days before the fiscal year. Assessments are equal on every lot and are presently billed quarterly.</p>'},
+  'amendment-1':{k:'AMENDMENT',t:'First Amendment to the Master Declaration',m:'12 March 2011 · Ada County Instrument 111088221 · fictional',h:'<p>Replaces Section 6.05 N. Conveyance or encumbrance of Association Property requires the prior written consent of sixty-seven percent of all owners.</p>'},
+  'amendment-2':{k:'AMENDMENT',t:'Second Amendment to the Master Declaration',m:'8 September 2018 · Ada County Instrument 118402119 · fictional',h:'<p>Adds pickleball courts to Association Property. Sets construction on Association Property over $75,000 to a vote of 51 percent of votes cast.</p>'},
+  'amendment-3':{k:'AMENDMENT',t:'Third Amendment — rental cap',m:'3 April 2023 · Ada County Instrument 123110882 · fictional',h:'<p>Caps leased lots at 15 percent of 340. Current leases on file: 41 lots (12%).</p>'},
+  bylaws:{k:'BYLAWS',t:'Bylaws of Willow Bend Homeowners Association, Inc.',m:'Adopted 2006, restated 2019 · fictional',h:'<p>Five directors. Quorum of the board is three. Annual meeting in February. Special meetings on ten days’ notice.</p>'},
+  articles:{k:'ARTICLES',t:'Articles of Incorporation',m:'Idaho entity W-44821 · filed 2006 · fictional',h:'<p>Willow Bend Homeowners Association, Inc. is organized as an Idaho nonprofit corporation for the operation of the common areas of Willow Bend, Meridian, Ada County.</p>'},
+  'plat-2004':{k:'PLAT',t:'Willow Bend Subdivision Plat',m:'June 2004 · Ada County Instrument 104098765 · 186 acres, four phases, 340 lots · fictional',h:'<p>Westfield Homes recorded the plat along the Nampa-Meridian Irrigation District lateral. Phases 1–4 were built 2005 through 2012.</p>'},
+  'design-guidelines':{k:'DESIGN GUIDELINES',t:'Willow Bend Design Guidelines',m:'Restated 2019 · fictional',h:'<p>Street elevations are shou sugi ban (charred cedar) or an approved charcoal stain matching the burned-wood character of the plat. Steel or black-framed windows. Standing-seam or low-pitch dark roofs. Fences are cedar or black steel, 6 feet maximum. Front yards and park strips default to naturalistic ornamental grasses; turf is limited to private rear yards. Sheds require ACC review. Solar arrays are permitted on rear roof planes. No vinyl siding on street elevations.</p>'},
+  rules:{k:'RULES',t:'Community Rules',m:'Amended 2024 · fictional',h:'<p>Pool hours Memorial Day to mid-September, 8:00 am to 9:00 pm. Bowling alley 10:00 am to 9:00 pm; reserve a lane on the Reservations page. Quiet hours 10:00 pm to 7:00 am. Trash Thursday. Parking on the street overnight is limited to 48 hours. Fireworks prohibited except July 4, 6:00 to 11:00 pm.</p>'},
+  'acc-appeal':{k:'ACC',t:'Notice and Appeal of ACC Decisions',m:'2019 · fictional',h:'<p>Neighbors within 200 feet receive ten days’ notice. The committee decides within 30 days of a complete application. Appeals go to the board within 15 days of notice.</p>'},
+  'landscape-rfp':{k:'RFP',t:'Landscape contract 2027–2029 — scope',m:'Authorized 4 November 2026 · fictional',h:'<p>Annual scope: common-area mowing, willow-corridor pruning twice a year, irrigation start-up and winterization, playground and pool-deck beds, snow staking. Three bids received: $24,000, $27,000, $29,000.</p>'},
+  'budget-2026':{k:'BUDGET',t:'2026 Adopted Budget',m:'Adopted 2 December 2025 · dues $285 / quarter · fictional',h:'<table><tr><th>Line</th><th>Amount</th></tr><tr><td>Landscape</td><td>$24,800</td></tr><tr><td>Pool &amp; spa</td><td>$38,400</td></tr><tr><td>Management</td><td>$62,000</td></tr><tr><td>Insurance</td><td>$41,200</td></tr><tr><td>Utilities (common)</td><td>$18,600</td></tr><tr><td>Reserve contribution</td><td>$69,700</td></tr><tr><td>Contingency</td><td>$12,000</td></tr><tr><td><b>Total</b></td><td><b>$266,700</b></td></tr></table><p>Income: 340 lots × $285 × 4 = $387,600. Surplus funds the reserve and ACC administration.</p>'},
+  'balance-2025':{k:'BALANCE SHEET',t:'Statement of financial position',m:'30 November 2025 · fictional',h:'<table><tr><th>Account</th><th>Amount</th></tr><tr><td>Operating</td><td>$186,420</td></tr><tr><td>Capital reserve</td><td>$890,400</td></tr><tr><td>ACC deposits</td><td>$42,150</td></tr><tr><td>Landscape escrow</td><td>$18,600</td></tr></table>'},
+  nominations:{k:'ELECTION',t:'Certified nomination list — 2026 board election',m:'Certified 2 December 2026 · four nominations, three seats · fictional',h:'<p>Nominations closed. The list is certified under §6.03 before the packet mails.</p><ol><li>Ellen Marsh — Lot 118 — incumbent Treasurer</li><li>Dan Okafor — Lot 204 — incumbent Secretary</li><li>Sue Lindqvist — Lot 17 — incumbent Director</li><li>Ray Thorne — Lot 311 — owner since 2019, not presently on the board</li></ol><p>Ballots mail tonight and are due December 30.</p>'},
+  'bio-marsh':{k:'CANDIDATE',t:'Ellen Marsh',m:'2026 candidate statement · Lot 118 · fictional',h:'<p>I have served as Treasurer since 2023. I am a CPA. I want a second term to finish the reserve-study update and keep dues at $285. I will not support a special assessment this cycle.</p>'},
+  'bio-okafor':{k:'CANDIDATE',t:'Dan Okafor',m:'2026 candidate statement · Lot 204 · fictional',h:'<p>I teach at Boise State and have lived in Phase 3 since 2018. I organized the playground resurfacing. I want quarterly financials posted in plain language.</p>'},
+  'bio-lindqvist':{k:'CANDIDATE',t:'Sue Lindqvist',m:'2026 candidate statement · Lot 17 · fictional',h:'<p>Phase 1 owner since 2007, two prior terms. I am running on pool hours, the landscape contract, and keeping the annual meeting in February.</p>'},
+  'bio-thorne':{k:'CANDIDATE',t:'Ray Thorne',m:'2026 candidate statement · Lot 311 · fictional',h:'<p>I moved here in 2019. I manage a small construction firm. I want the board to bid the 2028 pool plaster early and to publish the landscape award with the numbers attached.</p>'},
+  'bio-shah':{k:'CANDIDATE',t:'Priya Shah',m:'2024 candidate statement · President · fictional',h:'<p>Civil engineer. Willow Bend since 2016. Finish the reserve-study cycle. Keep dues predictable.</p>'},
+  'bio-hale':{k:'CANDIDATE',t:'Marcus Hale',m:'2024 candidate statement · Vice President · fictional',h:'<p>Commercial property. Phase 2 since 2011. Keep private roads on a ten-year overlay, not a single replacement.</p>'},
+  'newsletter-2026-11':{k:'NEWSLETTER',t:'Fall 2026',m:'November 2026 · Westgate Property Management · fictional',h:'<p>Nominations closed with four candidates for three seats. Ballots mail December 2. The meeting-time survey is at 61 percent; it closes December 4. The reserve engineer delivers a draft December 11. Landscape bids: $24,000 / $27,000 / $29,000. Pool is winterized. Trash remains Thursday.</p>'},
+  'minutes-2026-11-04':{k:'MINUTES',t:'Board of Directors — 4 November 2026',m:'Approved · Clubhouse · fictional',h:'<p>Present: Shah, Hale, Marsh, Okafor, Lindqvist. Quorum. Nominations opened. Landscape RFP authorized. Pool winterized. Q3 financials accepted. Next meeting December 2, 6:00 pm.</p>'},
+  'agenda-2026-12-02':{k:'AGENDA',t:'Board of Directors — 2 December 2026',m:'6:00 pm · Clubhouse · fictional',h:'<ol><li>Call to order and quorum</li><li>Certify nomination list</li><li>Landscape RFP — three bids</li><li>Reserve study draft, due December 11</li><li>Owner survey — 61% in, closes December 4</li><li>Adjourn</li></ol>'},
+  'minutes-2026-02-10':{k:'MINUTES',t:'Annual Membership Meeting — 10 February 2026',m:'Approved · quorum 54% · fictional',h:'<p>Dues held at $285 a quarter. Priya Shah elected president. Landscape contract year two accepted. Reserve contribution held at 18% of operating.</p>'},
+  archive:{k:'ARCHIVE',t:'Fictional record',m:'Demonstration document',h:'<p>This placeholder stands in for a historical packet. Willow Bend is a fictional community. No real recorded instrument is hosted here.</p>'}
+};
+var id = new URLSearchParams(location.search).get('id') || 'ccrs';
+var d = DOCS[id] || DOCS.archive;
+document.title = d.t + ' — Willow Bend HOA';
+document.getElementById('sheet').innerHTML = '<div class="k">'+d.k+'</div><h1>'+d.t+'</h1><div class="meta">'+d.m+'</div>'+d.h+'<p style="margin-top:36px;font-size:12.5px;color:#8A8D91">Fictional demonstration document. Not a recorded instrument.</p>';
+</script>
+<script src="chrome.js"></script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minutes — Willow Bend HOA</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Willow Bend HOA">
+<meta property="og:title" content="Minutes — Willow Bend HOA">
+<meta property="og:description" content="Documents, minutes, calendar and reservations for Willow Bend owners in Meridian, Idaho.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Minutes — Willow Bend HOA">
+<meta name="twitter:description" content="Documents, minutes, calendar and reservations for Willow Bend owners in Meridian, Idaho.">
+<meta name="description" content="Documents, minutes, calendar and reservations for Willow Bend owners in Meridian, Idaho.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chrome.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:#EFEFEE;font-family:'Instrument Sans',sans-serif;color:#1C1F24;
+    display:flex;flex-direction:column;min-height:100vh;gap:clamp(28px,3vw,48px)}
+  a{color:#5A6B42} a:hover{color:#3A3D41}
+  .in{width:100%;max-width:1800px;margin:0 auto;padding-left:clamp(24px,3.4vw,64px);padding-right:clamp(24px,3.4vw,64px)}
+  .wrap{width:100%;max-width:1800px;margin:auto;background:transparent;flex:0 0 auto;box-shadow:none !important;gap:18px;display:flex;flex-direction:column}
+  .wrap .in{max-width:none}
+  .meet-card{background:#F7F7F6;box-shadow:0 24px 60px rgba(28,31,36,.22), 0 4px 14px rgba(28,31,36,.10)}
+  .latestband{background:#F7F7F6;box-shadow:0 24px 60px rgba(28,31,36,.22), 0 4px 14px rgba(28,31,36,.10);
+    padding-top:28px !important;padding-bottom:28px !important}
+  .doccard{background:#F7F7F6;max-width:none;margin:0;padding:28px 40px 24px;width:100%}
+  .lab.dk{color:#5A6B42}
+
+  .topbar{background:#1C1F24}
+  .topbar .in{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
+  .navr{display:flex;align-items:center;gap:clamp(16px,2.2vw,36px);font-size:13px;letter-spacing:.1em;color:#C5C6C8;font-weight:500;flex-wrap:wrap}
+  .navr a{color:#C5C6C8;text-decoration:none}
+  .navr a:hover{color:#F7F7F6}
+  .navr a.here{color:#F7F7F6;font-weight:700}
+  .login{background:rgba(251,249,243,.1);border:1px solid rgba(251,249,243,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    color:#F7F7F6;padding:10px 22px;font-weight:600;white-space:nowrap;cursor:pointer}
+  .login:hover{background:rgba(251,249,243,.18)}
+
+  .pagehead .in{display:flex;align-items:baseline;justify-content:space-between;gap:48px;padding-top:28px;padding-bottom:0;flex-wrap:wrap}
+  .pagehead .bc{font-size:12px;letter-spacing:.14em;color:#8A8D91;font-weight:600}
+  .pagehead .bc a{text-decoration:none;color:#5A6B42}
+  .pagehead .bc a:hover{color:#5A6B42}
+  .pagehead h1{margin:0 0 0 10px;font-size:34px;font-weight:700;letter-spacing:-.02em;color:#3A3D41;display:inline}
+  .pagehead .sub{font-size:13px;color:#5C5F63}
+  .tabs{border-bottom:2px solid #1C1F24;padding:18px 0 0}
+  .tabs .in{display:flex;gap:clamp(14px,2vw,30px);flex-wrap:wrap}
+  .tab{font-size:14.5px;font-weight:600;color:#8A8D91;cursor:pointer;padding-bottom:12px;border-bottom:3px solid transparent}
+  .tab:hover{color:#3A3D41}
+  .tab.on{color:#3A3D41;font-weight:700;border-bottom-color:#5A6B42;border-bottom-width:2px}
+  .tab.none{color:#C5C6C8}
+  .tab.none:hover{color:#A8AAAD}
+
+  .band{padding-top:38px;padding-bottom:42px}
+  .band .in{display:grid;grid-template-columns:260px 1fr;gap:56px;align-items:start}
+  @media(max-width:980px){.band .in{grid-template-columns:1fr;gap:18px}}
+  .lab{font-size:12px;letter-spacing:.18em;color:#8A8D91;font-weight:600}
+  .lab.dk{color:#5C5F63}
+  .labsub{font-size:12px;color:#8A8D91;margin-top:10px;line-height:1.6}
+
+  /* Date, then title. The link sits under the title in every row, so it
+     lands in the same place for every row. */
+  .mrow{border-top:1px solid #D8D8D6;padding:16px 2px;display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:baseline}
+  .mrow .lk{display:block;margin-top:6px}
+  .mrow .lk a{font-size:13px;font-weight:600;text-decoration:none}
+  .band.pine .mrow .lk a{color:#C5C6C8}
+  .band.pine .mrow .lk a:hover{color:#F7F7F6}
+  .mrow:last-of-type{border-bottom:1px solid #D8D8D6}
+  .mrow .d{font-size:13.5px;font-weight:700;color:#3A3D41}
+  .mrow .t{font-size:14.5px;font-weight:600;color:#3A3D41}
+  .mrow .t small{display:block;font-size:12.5px;font-weight:400;color:#8A8D91;margin-top:3px}
+  .mrow .s{font-size:11.5px;letter-spacing:.1em;color:#8A8D91;font-weight:600}
+  .mrow .r a{font-size:13px;font-weight:600;text-decoration:none}
+  .mrow .r .none{font-size:13px;color:#C5C6C8}
+  .empty{border-top:1px solid #D8D8D6;border-bottom:1px solid #D8D8D6;padding:16px 2px;font-size:14px;color:#8A8D91}
+  .band.pine .lab{color:#A8AAAD}
+  .band.pine .labsub{color:#A8AAAD}
+  .band.pine .mrow{border-color:#5C5F63}
+  .band.pine .mrow .d,.band.pine .mrow .t{color:#F7F7F6}
+  .band.pine .mrow .t small{color:#A8AAAD}
+  .band.pine .mrow .s{color:#A8AAAD}
+  .band.pine .mrow .r a{color:#C5C6C8}
+  .band.pine .mrow .r a:hover{color:#F7F7F6}
+  .band.pine .mrow .r .none{color:#5A6B42}
+  .band.pine .empty{color:#A8AAAD;border-color:#5C5F63}
+  .records{min-width:0}
+  .archive-state{border:1px solid #5A6B42;padding:15px 18px;color:#C5C6C8;font-size:13px;
+    line-height:1.55;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .archive-state[hidden]{display:none}
+  .archive-state strong{display:block;color:#F7F7F6;font-size:14px;margin-bottom:2px}
+  .archive-state[data-kind="loading"]::before{content:"";width:12px;height:12px;border:2px solid #5A6B42;
+    border-top-color:#E4E4E2;border-radius:50%;animation:spin .8s linear infinite;flex:0 0 auto}
+  .archive-state[data-kind="loading"] .archive-copy{margin-right:auto}
+  .archive-retry{border:1px solid #A8AAAD;background:transparent;color:#F7F7F6;min-height:42px;
+    padding:10px 16px;font:600 12px/1 'Instrument Sans',sans-serif;letter-spacing:.08em;cursor:pointer}
+  .archive-retry:hover,.archive-retry:focus-visible{background:#5C5F63;outline:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media(prefers-reduced-motion:reduce){.archive-state[data-kind="loading"]::before{animation:none}}
+
+  .labmeta{font-size:12.5px;color:#1C1F24;margin-top:10px}
+  /* Centre the card only when the side rail is wide enough to hold the label.
+     At narrower desktop widths, the standard two-column band layout keeps the
+     label and card from overlapping. */
+  .latestband{display:flex;align-items:center}
+  .latestband > .in{width:100%}
+  @media(min-width:1760px){
+    .latestband .in{display:block;position:relative}
+    .latestband .latestlab{position:absolute;left:clamp(24px,3.4vw,64px);top:0;width:140px}
+  }
+  .dckick{font-size:11px;letter-spacing:.2em;color:#5A6B42;font-weight:600;text-align:center}
+  .dctitle{font-size:20px;font-weight:700;color:#3A3D41;text-align:center;margin-top:9px}
+  .dcdate{font-size:13px;color:#5C5F63;text-align:center;margin-top:5px}
+  .dcrule{border-top:1px solid #D8D8D6;margin:22px 0 18px}
+  .dcrule.bot{margin:20px 0 16px}
+  .dcbody{font-size:13.5px;line-height:1.9;color:#1C1F24}
+  .dcbody b{color:#3A3D41}
+  .dcacts{display:flex;gap:22px;flex-wrap:wrap}
+  .dcacts a{font-size:13px;font-weight:600;text-decoration:none}
+  .latest{max-width:none}
+  .lhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+  .lkick{font-size:11px;letter-spacing:.2em;color:#8A8D91;font-weight:600}
+  .ldate{font-size:24px;font-weight:700;color:#3A3D41;margin-top:6px}
+  .lacts{display:flex;gap:22px;white-space:nowrap;padding-bottom:4px}
+  .lacts a{font-size:13px;font-weight:600;text-decoration:none}
+  .lrule{border-top:2px solid #3A3D41;margin:22px 0 22px}
+  .lcols{display:grid;grid-template-columns:1fr 1fr;gap:14px 72px;font-size:14px;line-height:2}
+  @media(max-width:760px){.lcols{grid-template-columns:1fr}}
+  .lcols b{color:#3A3D41}
+
+  .dcbtn{display:inline-flex;align-items:center;gap:10px;background:#3A3D41;color:#F7F7F6;
+    font-size:12px;letter-spacing:.1em;font-weight:700;padding:12px 24px;text-decoration:none;min-height:44px;
+    justify-content:center}
+  .dcbtn:hover{background:#5A6B42;color:#F7F7F6}
+  .dcbtnrow{display:flex;justify-content:center;margin-top:20px}
+  .dcnote{background:#EFEFEE;border-left:3px solid #8A8D91;padding:12px 16px;margin:22px 0 0;
+    font-size:12.5px;line-height:1.65;color:#5C5F63}
+  .dcempty{text-align:center;color:#5C5F63;font-size:13px;line-height:1.6;padding:28px 12px}
+  .dcempty strong{display:block;color:#3A3D41;font-size:15px;margin-bottom:4px}
+  .ag{display:grid;grid-template-columns:1fr 1fr;gap:2px 64px;margin-top:8px}
+  @media(max-width:760px){.ag{grid-template-columns:1fr}}
+  .agi{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:7px 0;align-items:baseline}
+  .agi .n{font-size:12px;font-weight:700;color:#8A8D91;letter-spacing:.04em}
+  .agi .t{font-size:13.5px;font-weight:600;color:#3A3D41;line-height:1.5}
+  .agi .s{display:block;font-size:12.5px;font-weight:400;color:#5C5F63;line-height:1.7;margin-top:3px}
+
+  .foot{background:#1C1F24;color:#C5C6C8}
+  .foot .in{display:flex;align-items:center;justify-content:space-between;gap:48px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
+  .contact-btn{display:inline-flex;align-items:center;gap:16px;background:rgba(251,249,243,.08);border:1px solid rgba(251,249,243,.3);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#F7F7F6;font-size:12.5px;letter-spacing:.06em;padding:10px 22px;
+    white-space:nowrap;text-decoration:none;cursor:pointer}
+  .contact-btn:hover{background:rgba(251,249,243,.18);border-color:rgba(251,249,243,.55)}
+  .foot .right{text-align:right;font-size:12px;line-height:1.6;margin-left:auto}
+
+  .veil{position:fixed;inset:0;background:rgba(28,31,36,.6);backdrop-filter:blur(3px);
+    display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+  .veil.on{display:flex}
+  .gate{background:#F7F7F6;max-width:420px;width:100%;padding:38px 36px;box-shadow:0 40px 80px -20px rgba(0,0,0,.5)}
+  .gate .b2{font-size:19px;font-weight:700;letter-spacing:.02em;color:#3A3D41}
+  .gate .b2 small{display:block;font-size:10px;letter-spacing:.3em;color:#8A8D91;font-weight:600;margin-top:6px}
+  .gate p{font-size:13.5px;color:#5C5F63;margin:14px 0 4px;line-height:1.55}
+  .gate label{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;margin:18px 0 7px}
+  .gate input{width:100%;padding:12px 14px;font:400 15px/1.3 'Instrument Sans',sans-serif;border:1px solid #D8D8D6;background:#fff;outline:none}
+  .gate input:focus{border-color:#5A6B42}
+  .gate .go-btn{width:100%;margin-top:24px;padding:15px;font:700 14px/1 'Instrument Sans',sans-serif;letter-spacing:.06em;color:#fff;background:#5A6B42;border:0;cursor:pointer}
+  .gate .go-btn:hover{background:#3A3D41}
+  .gate .fine{font-size:12.5px;color:#5C5F63;margin-top:16px;text-align:center;line-height:1.6}
+  .gate .close{float:right;border:0;background:none;font-size:20px;cursor:pointer;color:#5C5F63}
+
+  @media(min-width:1100px){
+    body.meetings-page .pagehead .in{padding-top:16px;padding-bottom:0}
+    body.meetings-page .pagehead h1{font-size:28px}
+    body.meetings-page .tabs{padding-top:10px}
+    body.meetings-page .band.pine{padding-top:18px;padding-bottom:18px}
+    body.meetings-page .mrow{padding:10px 2px}
+    body.meetings-page .latestband{padding-top:18px !important;padding-bottom:18px !important}
+    body.meetings-page .doccard{padding:18px 28px 16px}
+    body.meetings-page .dctitle{font-size:18px}
+    body.meetings-page .agi{padding:4px 0}
+  }
+
+  @media(max-width:700px){
+    /* The meeting line reads left; the association and the time and place
+       stay centred above and below it. */
+    .dctitle{text-align:left;font-size:18px;line-height:1.3}
+    .dckick{font-size:10px}
+    .dcdate{font-size:12.5px}
+    .dcrule{margin:16px 0 14px}
+    /* The latest-record band carried 56px of desktop air top and bottom. */
+    .latestband{padding-top:20px !important;padding-bottom:24px !important}
+    .band{padding-top:20px;padding-bottom:22px}
+    .doccard{padding:22px 20px 20px}
+    .latestlab{margin-bottom:14px}
+  }
+</style>
+</head>
+<body class="meetings-page">
+
+  <div class="topbar">
+    <div class="in">
+      <a class="brand" href="index.html">WILLOW BEND HOA</a>
+      <div class="navr">
+      <a href="about.html">ABOUT</a><a href="governance.html">GOVERNANCE</a><a href="meetings.html" class="on">MINUTES</a><a href="calendar.html">CALENDAR</a><a href="reservations.html">RESERVATIONS</a><a href="current.html">NEWS &amp; NOTICES</a><a href="finances.html">FINANCIALS</a>
+      <a class="login" href="login.html">OWNER LOGIN</a>
+    </div>
+      <button class="burger" id="burger" aria-label="Open menu">MENU</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="meet-card">
+    <div class="pagehead">
+      <div class="in">
+        <span class="bc"><a href="governance.html">GOVERNANCE</a> /</span><h1>Minutes</h1>
+        <span class="sub">Meeting records, 2015&ndash;2026.</span>
+      </div>
+    </div>
+    <div class="tabs"><div class="in" id="tabs"></div></div>
+
+    <div class="band pine" style="background:#3A3D41;">
+      <div class="in">
+        <div><div class="lab">MEETINGS &middot; <span id="ylab"></span></div>
+          <div class="labsub" id="ycount"></div></div>
+        <div class="records">
+          <div class="archive-state" id="archiveState" data-kind="loading" role="status" aria-live="polite">
+            <div class="archive-copy"><strong>Loading meeting records&hellip;</strong><span>Connecting to the archive.</span></div>
+          </div>
+          <div id="mlist"></div>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="band latestband">
+      <div class="in">
+        <div class="latestlab"><div class="lab dk">LATEST RECORD</div>
+          <div class="labsub">Read in a browser or download a PDF.</div></div>
+        <div class="doccard" id="doccard"><div class="dcempty"><strong>Loading latest record&hellip;</strong><span>Connecting to the archive.</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="in">
+      <a href="contact.html" class="contact-btn"><span style="font-weight:500;color:#C5C6C8;">NEED SOMETHING?</span><span style="font-weight:700;text-decoration:underline;text-underline-offset:3px;">CONTACT US &rarr;</span></a>
+      <div class="right">
+        <div>&copy; 2026 Willow Bend HOA</div>
+        <div style="opacity:.75;">This site is for Willow Bend owners.</div>
+      </div>
+    </div>
+  </div>
+
+<div class="veil" id="veil">
+  <div class="gate">
+    <button class="close" id="gateclose" aria-label="Close">&times;</button>
+    <div class="b2">WILLOW BEND<small>OWNER LOGIN</small></div>
+    <p>Willow Bend site is for owners. Log in to reach documents, minutes, calendar and reservations.</p>
+    <label>Email</label><input type="email" placeholder="you@example.com">
+    <label>Password</label><input type="password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;">
+    <button class="go-btn">LOG IN</button>
+    <div class="fine">Owner accounts are created by management.<br>Locked out? Westgate Property Management &middot; 208-555-0142</div>
+  </div>
+</div>
+
+<script>
+var API=''; function get(p){return Promise.resolve([]);} /* demo: no live archive */
+var MONN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var DAYL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var YEARS=[]; for(var y=2026;y>=2015;y--)YEARS.push(y);
+var MEET=[], selYear=2026;
+var THISYEAR=new Date().getFullYear(), SCHED=[];
+
+function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function md(m){return new Date(m.meeting_date+'T12:00:00');}
+function longdate(d){return DAYL[d.getDay()]+', '+MONL[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear();}
+
+
+function drawTabs(){
+  document.getElementById('tabs').innerHTML=YEARS.map(function(y){
+    var has=MEET.some(function(m){return +m.meeting_date.slice(0,4)===y && (m.minutes_url||m.agenda_url);});
+    return '<span class="tab'+(y===selYear?' on':'')+(has?'':' none')+'" data-y="'+y+'">'+y+'</span>';}).join('');
+  document.querySelectorAll('.tab').forEach(function(el){
+    el.addEventListener('click',function(){selYear=+el.getAttribute('data-y');drawTabs();drawYear();});
+  });
+}
+
+function drawYear(){
+  document.getElementById('ylab').textContent=selYear;
+  var rows=MEET.filter(function(m){return +m.meeting_date.slice(0,4)===selYear;}).map(function(m){
+    return {date:m.meeting_date, sort:m.meeting_date, title:m.title,
+      meta:[m.time_label,m.location].filter(Boolean).join(' \u00b7 '),
+      url:m.minutes_url||m.agenda_url||null,
+      linkLabel:m.minutes_url?'Minutes':(m.agenda_url?'Agenda':null),
+      label:MONN[md(m).getMonth()]+' '+md(m).getDate()};
+  });
+  // Scheduled items from the community calendar, for months with no meeting record yet
+  if(selYear===THISYEAR){
+    var have=rows.map(function(r){return +r.date.slice(5,7);});
+    SCHED.forEach(function(e){
+      if(e.month && have.indexOf(e.month)>=0) return;
+      rows.push({date:selYear+'-'+('0'+e.month).slice(-2)+'-28', sort:selYear+'-'+('0'+e.month).slice(-2)+'-28',
+        title:e.title, meta:'', url:null, linkLabel:null, label:e.date_label});
+    });
+  }
+  // Future first, soonest to furthest; then past, most recent back.
+  var today=new Date().toISOString().slice(0,10);
+  var future=rows.filter(function(r){return r.sort>=today;}).sort(function(a,b){return a.sort<b.sort?-1:1;});
+  var past  =rows.filter(function(r){return r.sort< today;}).sort(function(a,b){return a.sort>b.sort?-1:1;});
+  var all=future.concat(past);
+
+  var out=all.map(function(r){
+    var link=r.url?'<a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+r.linkLabel+' &rarr;</a>':'';
+    return '<div class="mrow"><span class="d">'+esc(r.label)+'</span>'+
+      '<span class="t">'+esc(r.title)+(r.meta?'<small>'+esc(r.meta)+'</small>':'')+
+      (link?'<span class="lk">'+link+'</span>':'')+'</span></div>';
+  });
+  if(!out.length) out.push('<div class="empty">No record available for '+selYear+'.</div>');
+  document.getElementById('mlist').innerHTML=out.join('');
+
+  var docs=all.filter(function(r){return r.url;}).length;
+  var bits=[];
+  bits.push(docs?docs+(docs===1?' document':' documents')+' available.':'No documents available.');
+  document.getElementById('ycount').innerHTML=bits.join('<br>');
+}
+
+// The card shows the most recent record the association holds, whatever form it is in.
+function drawCard(){
+  var m=MEET.filter(function(x){return x.minutes_url||x.agenda_url;})[0];
+  var el=document.getElementById('doccard');
+  if(!m){el.style.display='none';return;}
+  el.style.display='';
+  var d=md(m);
+  var sub=[m.time_label,m.location].filter(Boolean).join(' · ');
+  var h='<div class="dckick">WILLOW BEND HOMEOWNERS ASSOCIATION</div>'+
+        '<div class="dctitle">'+esc(m.title)+' &middot; '+longdate(d)+'</div>'+
+        (sub?'<div class="dcdate">'+esc(sub)+'</div>':'')+
+        '<div class="dcrule"></div>';
+
+  var items=m.agenda_items||[];
+  if(items.length){
+    h+='<div class="ag">'+items.map(function(it){
+      var subs=(it.s||[]).map(function(x){return esc(x);}).join('<br>');
+      return '<div class="agi"><span class="n">'+esc(it.n)+'</span><span class="t">'+esc(it.t)+
+             (subs?'<span class="s">'+subs+'</span>':'')+'</span></div>';
+    }).join('')+'</div>';
+  } else if(m.summary){
+    h+='<div class="dcbody">'+esc(m.summary)+'</div>';
+  }
+
+  var isMin=!!m.minutes_url, url=m.minutes_url||m.agenda_url;
+  h+='<div class="dcbtnrow"><a class="dcbtn" href="'+esc(url)+'" target="_blank" rel="noopener">'+
+     (isMin?'MINUTES PDF':'AGENDA PDF')+' &darr;</a></div>';
+
+  var note=m.minutes_status==='agenda'
+      ? 'Agenda as circulated. Minutes follow once the board approves them.'
+    : m.minutes_status==='draft'
+      ? 'Draft minutes. These stand until the membership approves them at the next annual meeting.'
+      : '';
+  if(note) h+='<div class="dcnote">'+note+'</div>';
+  el.innerHTML=h;
+}
+
+var archiveState=document.getElementById('archiveState');
+var meetingsPath='hoa_meetings?order=meeting_date.desc&select=meeting_date,kind,title,summary,minutes_url,agenda_url,location,time_label,minutes_status,agenda_items';
+var calendarPath='hoa_calendar_events?category=eq.governance&order=month,sort_order&select=month,date_label,title';
+
+function showArchiveState(kind,title,detail,showRetry){
+  archiveState.hidden=false;
+  archiveState.setAttribute('data-kind',kind);
+  archiveState.setAttribute('role',kind==='error'?'alert':'status');
+  archiveState.innerHTML='<div class="archive-copy"><strong>'+title+'</strong><span>'+detail+'</span></div>'+
+    (showRetry?'<button class="archive-retry" id="retryArchive" type="button">TRY AGAIN</button>':'');
+  if(showRetry) document.getElementById('retryArchive').addEventListener('click',function(){loadArchive(0);});
+}
+
+function showArchiveFallback(){
+  document.getElementById('ylab').textContent=THISYEAR;
+  document.getElementById('ycount').textContent='Archive temporarily unavailable.';
+  var card=document.getElementById('doccard');
+  card.style.display='';
+  card.innerHTML='<div class="dcempty"><strong>Latest record is temporarily unavailable.</strong><span>The archive has not been changed.</span></div>';
+  showArchiveState('error','Meeting records are temporarily unavailable.',
+    'Please try again. Existing records and PDFs remain preserved.',true);
+}
+
+MEET=[
+  {meeting_date:'2026-12-02',kind:'board',title:'Board of Directors',time_label:'6:00 pm',location:'Clubhouse',minutes_status:'agenda',agenda_url:'view.html?d=11-agenda-2026-12-02.html',summary:'Nomination list, landscape RFP, reserve study schedule, annual meeting notice.',agenda_items:[{n:'1',t:'Call to order & quorum'},{n:'2',t:'Certify nomination list — four candidates, three seats'},{n:'3',t:'Landscape contract RFP — three bids'},{n:'4',t:'Reserve study draft due December 11'},{n:'5',t:'Owner survey (meeting time) — 61% in, closes December 4'},{n:'6',t:'Adjourn'}]},
+  {meeting_date:'2026-11-04',kind:'board',title:'Board of Directors',time_label:'6:00 pm',location:'Clubhouse',minutes_status:'approved',minutes_url:'view.html?d=12-minutes-2026-11-04.html',summary:'Nominations opened. Landscape RFP authorized. Pool winterized. Q3 financials accepted.'},
+  {meeting_date:'2026-02-10',kind:'annual',title:'Annual Membership Meeting',time_label:'7:00 pm',location:'Clubhouse',minutes_status:'approved',minutes_url:'view.html?d=13-minutes-annual-2026-02-10.html',summary:'Quorum 54%. Dues held at $285 a quarter. Priya Shah elected president. Landscape contract year two accepted.'}
+];
+SCHED=[]; selYear=2026; THISYEAR=2026;
+archiveState.hidden=true;
+drawTabs();drawYear();drawCard();
+
+var veil=document.getElementById('veil');
+document.querySelectorAll('[data-gate]').forEach(function(el){
+  el.addEventListener('click',function(ev){ev.preventDefault();veil.classList.add('on');});
+});
+document.getElementById('gateclose').addEventListener('click',function(){veil.classList.remove('on');});
+veil.addEventListener('click',function(ev){if(ev.target===veil)veil.classList.remove('on');});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape')veil.classList.remove('on');});
+</script>
+<script src="chrome.js"></script>
+</body>
+</html>

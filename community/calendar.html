@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar — Willow Bend HOA</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Willow Bend HOA">
+<meta property="og:title" content="Calendar — Willow Bend HOA">
+<meta property="og:description" content="Documents, minutes, calendar and reservations for Willow Bend owners in Meridian, Idaho.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Calendar — Willow Bend HOA">
+<meta name="twitter:description" content="Documents, minutes, calendar and reservations for Willow Bend owners in Meridian, Idaho.">
+<meta name="description" content="Documents, minutes, calendar and reservations for Willow Bend owners in Meridian, Idaho.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chrome.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:#EFEFEE;font-family:'Instrument Sans',sans-serif;color:#1C1F24;
+    display:flex;flex-direction:column;min-height:100vh;gap:clamp(28px,3vw,48px)}
+  a{color:#5A6B42} a:hover{color:#3A3D41}
+  .in{width:100%;max-width:1800px;margin:0 auto;padding-left:clamp(24px,3.4vw,64px);padding-right:clamp(24px,3.4vw,64px)}
+  .wrap{width:100%;max-width:1800px;margin:auto;background:#F7F7F6;flex:0 0 auto;box-shadow:none}
+  .wrap .in{max-width:none}
+
+  .topbar{background:#1C1F24}
+  .topbar .in{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
+  .navr{display:flex;align-items:center;gap:clamp(16px,2.2vw,36px);font-size:13px;letter-spacing:.1em;color:#C5C6C8;font-weight:500;flex-wrap:wrap}
+  .navr a{color:#C5C6C8;text-decoration:none}
+  .navr a:hover{color:#F7F7F6}
+  .navr a.here{color:#F7F7F6;font-weight:700}
+  .login{background:rgba(251,249,243,.1);border:1px solid rgba(251,249,243,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    color:#F7F7F6;padding:10px 22px;font-weight:600;white-space:nowrap;cursor:pointer}
+  .login:hover{background:rgba(251,249,243,.18)}
+
+  .pagehead .in{display:flex;align-items:baseline;justify-content:space-between;gap:48px;padding-top:28px;padding-bottom:22px;flex-wrap:wrap}
+  .pagehead h1{margin:0;font-size:34px;font-weight:700;letter-spacing:-.02em;color:#3A3D41}
+  .pagehead .sub{font-size:13px;color:#5C5F63}
+
+  .band{padding-top:38px;padding-bottom:40px}
+  .band .in{display:grid;grid-template-columns:260px 1fr;gap:56px;align-items:start}
+  @media(max-width:980px){.band .in{grid-template-columns:1fr;gap:18px}}
+  /* Month heading on the light bands: sage was too pale to read against
+     the tan, so it takes the dark green. */
+  .lab{font-size:12px;letter-spacing:.18em;color:#3A3D41;font-weight:700}
+  .lab.dk{color:#5C5F63}
+  .labsub{font-size:12px;color:#8A8D91;margin-top:10px;line-height:1.6}
+
+  .ev{border-top:1px solid #D8D8D6;padding:15px 2px;display:grid;grid-template-columns:110px 1fr auto;gap:16px;align-items:baseline}
+  .ev:last-of-type{border-bottom:1px solid #D8D8D6}
+  .ev .d{font-size:13.5px;font-weight:700;color:#3A3D41}
+  .ev .t{font-size:14px}
+  .ev .t a{color:#5A6B42;text-decoration:none}
+  .ev .t a:hover{color:#3A3D41;text-decoration:underline;text-underline-offset:3px}
+  .ev .c{font-size:11.5px;letter-spacing:.08em;color:#8A8D91;font-weight:600;text-transform:uppercase}
+  .band.ahead .ev{border-color:#C5C6C8}
+  /* Alternating month bands: tan, then pine, so each month reads as its own block */
+  .band.dkm{background:#3A3D41 !important}
+  .band.dkm .lab{color:#A8AAAD}
+  .band.dkm .ev{border-color:rgba(247,247,246,.18)}
+  .band.dkm .ev:last-of-type{border-bottom-color:rgba(247,247,246,.18)}
+  .band.dkm .ev .d{color:#F7F7F6}
+  .band.dkm .ev .t{color:#E4E4E2}
+  .band.dkm .ev .c{color:#A8AAAD}
+  .band.dkm .ev .t a{color:#C5C6C8}
+  .band.dkm .ev .t a:hover{color:#F7F7F6}
+  .band.midg{background:#5C5F63 !important}
+  .band.midg .lab{color:#D8D8D6}
+  .band.midg .ev{border-color:rgba(247,247,246,.16)}
+  .band.midg .ev:last-of-type{border-bottom-color:rgba(247,247,246,.16)}
+  .band.midg .ev .d,.band.midg .ev .t{color:#F7F7F6}
+  .band.midg .ev .c{color:#C5C6C8}
+  .band.midg .ev .t a{color:#E4E4E2}
+  .band.stone{background:#E4E4E2 !important}
+  .band.stone .lab{color:#3A3D41}
+  .band.stone .ev{border-color:#C5C6C8}
+  .band.pale{background:#EFEFEE !important}
+  .catline{font-size:13px;color:#5C5F63;margin-top:16px}
+  .catline a{font-weight:600;text-decoration:none}
+
+  .ev .t small{display:block;font-size:12px;font-weight:400;color:#8A8D91;margin-top:3px}
+  .dkm .ev .t small{color:#A8AAAD}
+  .foot{background:#1C1F24;color:#C5C6C8}
+  .foot .in{display:flex;align-items:center;justify-content:space-between;gap:48px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
+  .contact-btn{display:inline-flex;align-items:center;gap:16px;background:rgba(251,249,243,.08);border:1px solid rgba(251,249,243,.3);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#F7F7F6;font-size:12.5px;letter-spacing:.06em;padding:10px 22px;
+    white-space:nowrap;text-decoration:none;cursor:pointer}
+  .contact-btn:hover{background:rgba(251,249,243,.18);border-color:rgba(251,249,243,.55)}
+  .foot .right{text-align:right;font-size:12px;line-height:1.6;margin-left:auto}
+
+  .veil{position:fixed;inset:0;background:rgba(28,31,36,.6);backdrop-filter:blur(3px);
+    display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+  .veil.on{display:flex}
+  .gate{background:#F7F7F6;max-width:420px;width:100%;padding:38px 36px;box-shadow:0 40px 80px -20px rgba(0,0,0,.5)}
+  .gate .b2{font-size:19px;font-weight:700;letter-spacing:.02em;color:#3A3D41}
+  .gate .b2 small{display:block;font-size:10px;letter-spacing:.3em;color:#8A8D91;font-weight:600;margin-top:6px}
+  .gate p{font-size:13.5px;color:#5C5F63;margin:14px 0 4px;line-height:1.55}
+  .gate label{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;margin:18px 0 7px}
+  .gate input{width:100%;padding:12px 14px;font:400 15px/1.3 'Instrument Sans',sans-serif;border:1px solid #D8D8D6;background:#fff;outline:none}
+  .gate input:focus{border-color:#5A6B42}
+  .gate .go-btn{width:100%;margin-top:24px;padding:15px;font:700 14px/1 'Instrument Sans',sans-serif;letter-spacing:.06em;color:#fff;background:#5A6B42;border:0;cursor:pointer}
+  .gate .go-btn:hover{background:#3A3D41}
+  .gate .fine{font-size:12.5px;color:#5C5F63;margin-top:16px;text-align:center;line-height:1.6}
+  .gate .close{float:right;border:0;background:none;font-size:20px;cursor:pointer;color:#5C5F63}
+
+  /* Phone: the month bands carried desktop air above and below. */
+  @media (max-width:700px){
+    .band{padding-top:20px !important;padding-bottom:22px !important}
+    .band .in{gap:10px !important}
+    .ev{padding:11px 2px !important}
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="in">
+      <a class="brand" href="index.html">WILLOW BEND HOA</a>
+      <div class="navr">
+      <a href="about.html">ABOUT</a><a href="governance.html">GOVERNANCE</a><a href="meetings.html">MINUTES</a><a href="calendar.html" class="on">CALENDAR</a><a href="reservations.html">RESERVATIONS</a><a href="current.html">NEWS &amp; NOTICES</a><a href="finances.html">FINANCIALS</a>
+      <a class="login" href="login.html">OWNER LOGIN</a>
+    </div>
+      <button class="burger" id="burger" aria-label="Open menu">MENU</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="pagehead">
+      <div class="in">
+        <h1>Calendar</h1>
+        <span class="sub">Meetings, maintenance, and community dates &mdash; season by season.</span>
+      </div>
+    </div>
+
+    <div id="months">
+      <div class="band dkm" style="background:#3A3D41;">
+        <div class="in">
+          <div><div class="lab">DECEMBER 2026</div></div>
+          <div>
+            <div class="ev"><span class="d">Dec 2</span><span class="t">Board of Directors · 6:00 pm · Clubhouse</span><span class="c">Governance</span></div>
+            <div class="ev"><span class="d">Dec 4</span><span class="t">Meeting-time survey closes · 61% in</span><span class="c">Community</span></div>
+            <div class="ev"><span class="d">Dec 11</span><span class="t">ACC meeting · 9:00 am · Clubhouse</span><span class="c">Governance</span></div>
+            <div class="ev"><span class="d">Dec 11</span><span class="t">Reserve study draft delivered to the board</span><span class="c">Finances</span></div>
+            <div class="ev"><span class="d">Dec 30</span><span class="t">Board-election ballots due</span><span class="c">Governance</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="band stone" style="background:#E4E4E2;">
+        <div class="in">
+          <div><div class="lab">JANUARY 2027</div></div>
+          <div>
+            <div class="ev"><span class="d">Jan 6</span><span class="t">Board of Directors · 6:00 pm · Clubhouse</span><span class="c">Governance</span></div>
+            <div class="ev"><span class="d">Jan 15</span><span class="t">Landscape RFP award target</span><span class="c">Grounds</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="band midg" style="background:#5C5F63;">
+        <div class="in">
+          <div><div class="lab">FEBRUARY 2027</div></div>
+          <div>
+            <div class="ev"><span class="d">Feb 9</span><span class="t">Annual Membership Meeting · 7:00 pm · Clubhouse</span><span class="c">Governance</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="band pale" style="background:#EFEFEE;">
+        <div class="in">
+          <div><div class="lab">EARLIER IN 2026</div></div>
+          <div>
+            <div class="ev"><span class="d">Memorial Day</span><span class="t">Pool season opens</span><span class="c">Community</span></div>
+            <div class="ev"><span class="d">Jun–Aug</span><span class="t">Monthly board meetings, first Tuesday</span><span class="c">Governance</span></div>
+            <div class="ev"><span class="d">Labor Day</span><span class="t">Summer facility hours end</span><span class="c">Community</span></div>
+            <div class="ev"><span class="d">Mid-Sept</span><span class="t">Pool closes; spa remains on a timer</span><span class="c">Community</span></div>
+            <div class="ev"><span class="d">By Oct 31</span><span class="t">Irrigation shutdown and winterization</span><span class="c">Grounds</span></div>
+            <div class="ev"><span class="d">Nov 4</span><span class="t">Nominations opened; landscape RFP authorized</span><span class="c">Governance</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="band ahead stone" style="background:#E4E4E2;">
+      <div class="in">
+        <div><div class="lab dk">EARLIER IN 2026</div><div class="labsub">Dates as they fell this year.</div></div>
+        <div>
+          <div id="ahead">
+            <div class="ev"><span class="d">From Apr 15</span><span class="t">Big Wood River pump starts</span><span class="c">Grounds</span></div>
+            <div class="ev"><span class="d">May</span><span class="t">Monthly walk-through inspections begin</span><span class="c">Grounds</span></div>
+            <div class="ev"><span class="d">May</span><span class="t">Spring clean-up of ponds and streams</span><span class="c">Grounds</span></div>
+            <div class="ev"><span class="d">Memorial Day</span><span class="t">Pool season opens</span><span class="c">Community</span></div>
+            <div class="ev"><span class="d">Mid-June</span><span class="t">First cut of natural grasses</span><span class="c">Grounds</span></div>
+            <div class="ev"><span class="d">Mid-July</span><span class="t">Second cut of natural grasses</span><span class="c">Grounds</span></div>
+          </div>
+          <div class="catline">Categories &mdash; Governance &middot; Grounds &middot; Community &middot;
+            <a href="mailto:manager@willowbendhoa.org?subject=Add me to the Willow Bend calendar notices">Subscribe to Calendar &rarr;</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="in">
+      <a href="contact.html" class="contact-btn"><span style="font-weight:500;color:#C5C6C8;">NEED SOMETHING?</span><span style="font-weight:700;text-decoration:underline;text-underline-offset:3px;">CONTACT US →</span></a>
+      <div class="right">
+        <div>© 2026 Willow Bend HOA</div>
+        <div style="opacity:.75;">This site is for Willow Bend owners.</div>
+      </div>
+    </div>
+  </div>
+
+<div class="veil" id="veil">
+  <div class="gate">
+    <button class="close" id="gateclose" aria-label="Close">&times;</button>
+    <div class="b2">WILLOW BEND<small>OWNER LOGIN</small></div>
+    <p>Willow Bend site is for owners. Log in to reach documents, minutes, calendar and reservations.</p>
+    <label>Email</label><input type="email" placeholder="you@example.com">
+    <label>Password</label><input type="password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;">
+    <button class="go-btn">LOG IN</button>
+    <div class="fine">Owner accounts are created by management.<br>Locked out? Westgate Property Management &middot; 208-555-0142</div>
+  </div>
+</div>
+
+<script>
+var API=''; function get(p){return Promise.resolve([]);} /* demo: no live archive */
+var MONTHS=['','JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+
+get('hoa_calendar_events?order=month,sort_order&select=month,date_label,title,category,time_label,location').then(function(rows){
+  if(!rows||!rows.length)return;
+  var now=new Date(), m=now.getMonth()+1, y=now.getFullYear();
+  function ev(e){
+    var w=[e.time_label,e.location].filter(Boolean).join(' \u00b7 ');
+    return '<div class="ev"><span class="d">'+e.date_label+'</span><span class="t">'+e.title+
+      (w?'<small>'+w+'</small>':'')+'</span><span class="c">'+e.category+'</span></div>';}
+  var months=[];
+  rows.forEach(function(e){if(months.indexOf(e.month)<0)months.push(e.month);});
+  var rest=months.filter(function(x){return x>=m;});
+  var html='';
+  rest.forEach(function(mo,i){
+    var evs=rows.filter(function(e){return e.month===mo;});
+    var tones=[{cls:' dkm',bg:'#3A3D41'},{cls:' stone',bg:'#E4E4E2'},{cls:' midg',bg:'#5C5F63'},{cls:' pale',bg:'#EFEFEE'}];
+    var tone=tones[i%tones.length];
+    html+='<div class="band'+tone.cls+'" style="background:'+tone.bg+';"><div class="in">'+
+      '<div><div class="lab">'+MONTHS[mo]+' '+y+'</div></div><div>'+evs.map(ev).join('')+'</div></div></div>';
+  });
+  document.getElementById('months').innerHTML=html;
+  var ahead=months.filter(function(x){return x<m;});
+  document.getElementById('ahead').innerHTML=ahead.map(function(mo){
+    return rows.filter(function(e){return e.month===mo;}).map(ev).join('');
+  }).join('');
+}).catch(function(){});
+
+var veil=document.getElementById('veil');
+document.querySelectorAll('[data-gate]').forEach(function(el){
+  el.addEventListener('click',function(ev){ev.preventDefault();veil.classList.add('on');});
+});
+document.getElementById('gateclose').addEventListener('click',function(){veil.classList.remove('on');});
+veil.addEventListener('click',function(ev){if(ev.target===veil)veil.classList.remove('on');});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape')veil.classList.remove('on');});
+</script>
+<script src="chrome.js"></script>
+</body>
+</html>

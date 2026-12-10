@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" class="home-page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Willow Bend HOA</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Willow Bend HOA">
+<meta property="og:title" content="Willow Bend HOA">
+<meta property="og:description" content="Documents, minutes, calendar and reservations for Willow Bend owners in Meridian, Idaho.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Willow Bend HOA">
+<meta name="twitter:description" content="Documents, minutes, calendar and reservations for Willow Bend owners in Meridian, Idaho.">
+<meta name="description" content="Documents, minutes, calendar and reservations for Willow Bend owners in Meridian, Idaho.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chrome.css">
+<style>
+  :root{
+    --bark:#1C1F24;--cream:#F7F7F6;--page:#EFEFEE;--line:#D8D8D6;--mut:#B8B9BB;
+    --green:#5A6B42;--green-d:#3A3D41;--band:#1C1F24;--sage:#E4E4E2;--sage-pale:#F2F2F0;
+    --sage-ink:#5C5F63;--ink:#1C1F24;--accent:#5A6B42;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--page);font-family:'Instrument Sans',sans-serif;color:var(--ink)}
+  a{color:var(--green)} a:hover{color:var(--green-d)}
+  img{display:block}
+  .page{display:flex;flex-direction:column;min-height:100vh;background:var(--page);
+    gap:clamp(28px,3vw,48px)}
+  .in{width:100%;max-width:1800px;margin:0 auto;padding:0 clamp(24px,3.4vw,64px);
+    display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .wrap{width:100%;max-width:1080px;margin:auto;background:var(--cream);
+    flex:0 0 auto;display:flex;flex-direction:column;box-shadow:none}
+
+  /* header */
+  .top{background:var(--bark);padding:22px 0}
+  .brand{font-size:31px;font-weight:800;letter-spacing:.04em;color:var(--cream);
+    -webkit-text-stroke:0;cursor:pointer;white-space:nowrap}
+  .navr{display:flex;align-items:center;gap:clamp(16px,2.5vw,36px);font-size:13px;
+    letter-spacing:.1em;color:var(--mut);font-weight:500;flex-wrap:wrap}
+  .navr span{cursor:pointer}
+  .navr a:hover,.navr span:hover{color:var(--cream)}
+  .login{background:rgba(251,249,243,.1);border:1px solid rgba(251,249,243,.35);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#F7F7F6;
+    padding:10px 22px;font-weight:600;white-space:nowrap;cursor:pointer}
+  .login:hover{background:rgba(251,249,243,.18)}
+
+  /* hero mosaic */
+  /* ---- The home bento holds to one screen ---------------------------
+     Everything - header band, box, footer band - lands inside one screen at
+     every size. The mosaic takes whatever height is left over and its two
+     rows split it; interior pages are the ones allowed to scroll.        */
+  html,body{height:100%;overflow:hidden}
+  .page{height:100vh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+  /* The sheet hugs the bento - the shadow wraps the content, and the leftover
+     height sits outside it as page ground, evenly above and below. */
+  .wrap{flex:0 1 auto !important;margin:auto !important;min-height:0;
+    overflow:hidden !important;display:flex;flex-direction:column}
+  /* The mosaic holds the handoff's row height - on a tall screen
+     the leftover becomes padding, leaving the photo at its own scale. On a short screen
+     the rows give way so the box still fits. */
+  .mosaic{flex:0 1 auto;min-height:0}
+  .band{flex:0 0 auto}
+
+  .mosaic{background:var(--line);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);
+    grid-template-rows:auto auto auto;gap:1px;border-bottom:1px solid var(--line);align-items:stretch}
+  .mosaic > *{min-width:0}
+  .hero{grid-column:1;grid-row:1/4;align-self:stretch;position:relative;background:#1C1F24;cursor:pointer;min-height:0}
+  .hero img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;object-position:center;display:block}
+  .hero .shade{display:none}
+  .hero .title{position:absolute;left:28px;bottom:22px;color:var(--cream);pointer-events:none;
+    text-shadow:0 1px 12px rgba(0,0,0,.45);font-size:clamp(22px,2.8vw,32px);font-weight:700;
+    letter-spacing:.02em;line-height:1;text-transform:uppercase}
+  .cellA{background:var(--cream);color:var(--green-d);padding:22px 24px;display:flex;
+    flex-direction:column;justify-content:space-between;cursor:pointer}
+  .cellB{background:var(--sage);padding:22px 24px;display:flex;flex-direction:column;
+    justify-content:space-between;cursor:pointer}
+  .cellC{background:var(--sage-pale);padding:22px 24px;display:flex;flex-direction:column;
+    justify-content:flex-start;cursor:pointer}
+  .cellD{background:#3A3D41;color:#F7F7F6;padding:22px 24px;display:flex;
+    flex-direction:column;justify-content:space-between;cursor:pointer}
+  .kick{font-size:12px;letter-spacing:.14em;font-weight:600}
+  .cellA .kick,.cellC .kick{color:#8A8D91}
+  .cellB .kick{color:var(--sage-ink)}
+  .cellD .kick{color:#C5C6C8}
+  .cellD .reshead{color:#F7F7F6}
+  .cellD .go{color:#C5C6C8}
+  .big{font-size:clamp(16px,1.9vh,19px);font-weight:600;line-height:1.35}
+  /* Second line of the meeting cell: the next board meeting, named as one. */
+  .nextbd{border-top:1px solid #D8D8D6;padding-top:clamp(7px,1.1vh,11px);margin-top:clamp(8px,1.2vh,14px)}
+  .bdlab{font-size:clamp(9.5px,1.05vh,11px);letter-spacing:.13em;font-weight:600;color:#8A8D91}
+  .bdline{margin-top:3px;font-size:clamp(11px,1.3vh,13.5px);font-weight:600;color:var(--green-d);
+    line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .calgrid{display:grid;grid-template-columns:64px 1fr;gap:clamp(6px,1vh,10px) 16px;font-size:clamp(13px,1.5vh,14.5px);margin-top:clamp(10px,1.6vh,16px)}
+  .calgrid b{font-weight:700;color:var(--green-d)}
+  .go{font-size:clamp(12px,1.4vh,13px);font-weight:600;color:var(--green)}
+  /* One line per calendar row, ellipsised - the row count is what varies,
+     while the row height holds */
+  .calgrid span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .calgrid b{white-space:nowrap}
+    /* Record text comes from Supabase and varies in length, so every line of
+     it is clamped, so the cell holds its box whatever is entered. */
+  .metaline{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+    font-size:clamp(11px,1.3vh,14px);font-weight:500;line-height:1.4;margin-top:4px}
+  .big{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+  .resline{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .resline{font-size:clamp(13.5px,1.75vh,16px);font-weight:600;line-height:1.35}
+  .kick{white-space:nowrap}
+  /* Tight screens: the densest cells drop their least important lines rather
+     than overflow their box, so the home page keeps every line whole. */
+  @media (max-height:900px),(max-width:1180px){
+    .calgrid > *:nth-child(n+5){display:none}
+  }
+  @media (max-width:700px),(max-height:780px){
+    .cellD .metaline{display:none}
+    .calgrid > *:nth-child(n+3){display:none}
+  }
+  /* Narrow phones: the cells get short, so the type comes down with them */
+  @media (max-width:700px){
+    /* The whole cell is the link on a phone, so the arrow is redundant -
+       drop it and give the line back to the content. */
+    .cellC .go,.cellD .go{display:none}
+    .cellA,.cellB,.cellC,.cellD{padding:clamp(10px,1.4vh,18px) 14px}
+    .cellD .kick{margin-bottom:6px !important}
+    .resline{font-size:clamp(13px,1.6vh,15px)}
+  }
+  @media (max-width:420px),(max-height:760px){
+    .big{font-size:clamp(13px,1.65vh,15px);line-height:1.3;-webkit-line-clamp:2}
+    .metaline{-webkit-line-clamp:1}
+    .metaline{font-size:clamp(10.5px,1.2vh,12px);line-height:1.35}
+    .kick{font-size:10.5px}
+  }
+  .cellD .go{color:#C5C6C8}
+  @media(max-width:1180px){
+    .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto}
+    .hero{grid-row:1;grid-column:1/3}
+    .cellD .metaline{display:none}
+    .resline{-webkit-line-clamp:1}
+    .cellA,.cellB,.cellC,.cellD{padding:clamp(12px,1.6vh,24px) clamp(16px,2vw,24px)}
+    .cellD .kick{margin-bottom:clamp(4px,1vh,10px) !important}
+    .calgrid{grid-template-columns:56px 1fr;font-size:clamp(12px,1.4vh,13.5px)}
+    .calgrid > *:nth-child(n+5){display:none}
+  }
+  @media(max-width:700px){
+    /* Phone keeps the bento: hero across the top, the four cells two-up */
+    .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto}
+    .hero{grid-row:1;grid-column:1/3}
+    .hero .title{left:20px;bottom:18px;right:20px}
+    .big{font-size:clamp(14px,1.8vh,17px)}
+    .calgrid{grid-template-columns:52px 1fr;font-size:12.5px}
+  }
+
+  /* section band */
+  .band{background:var(--band);display:grid;grid-template-columns:repeat(4,1fr);gap:1px}
+  @media(max-width:1180px){.band{grid-template-columns:1fr 1fr}}
+  /* Not enough height for two rows of tiles - lay them out in one */
+  @media(max-width:1180px) and (max-height:950px){
+    .band{grid-template-columns:repeat(4,1fr)}
+    .tile .sub{display:none}
+    .tile{padding:clamp(12px,1.8vh,20px) 16px}
+  }
+  /* Phone keeps every box clickable: the four section tiles stay, two-up,
+     with their detail lines dropped so they fit alongside the bento. */
+  @media(max-width:700px){
+    .band{grid-template-columns:1fr 1fr}
+    .band .sub{display:none}
+    .tile{padding:clamp(9px,1.3vh,16px) 14px;gap:4px}
+    .tile h3{font-size:clamp(15px,1.9vh,18px)}
+    .tile .enter{font-size:12px}
+  }
+  .tile{background:#1C1F24;padding:36px 20px;min-height:96px;display:flex;
+    flex-direction:column;justify-content:space-between;cursor:pointer}
+  .tile:hover{background:#2A2D31}
+  .tile h3{margin:0;font-size:clamp(17px,2.3vh,22px);font-weight:700;color:var(--cream)}
+  .tile .sub{font-size:clamp(12px,1.4vh,13.5px);color:var(--sage);margin-bottom:clamp(6px,1.2vh,12px)}
+  .tile .enter{font-size:13px;font-weight:600;color:#F7F7F6}
+
+  .reshead{margin:0;font-size:clamp(17px,2.3vh,22px);font-weight:700;color:var(--cream);letter-spacing:-.01em}
+
+  /* footer */
+  .foot{background:var(--bark);color:var(--mut)}
+  .contact-btn{display:inline-flex;align-items:center;gap:16px;background:rgba(251,249,243,.08);
+    border:1px solid rgba(251,249,243,.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    color:#F7F7F6;font-size:12.5px;letter-spacing:.06em;padding:11px 24px;white-space:nowrap;
+    text-decoration:none;cursor:pointer}
+  .contact-btn:hover{background:rgba(251,249,243,.18);border-color:rgba(251,249,243,.55)}
+  .foot .right{text-align:right;font-size:12.5px;line-height:1.7;margin-left:auto}
+  .foot .right .dim{opacity:.75}
+
+  /* login gate */
+  .veil{position:fixed;inset:0;background:rgba(28,31,36,.6);backdrop-filter:blur(3px);
+    display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+  .veil.on{display:flex}
+  .gate{background:var(--cream);max-width:420px;width:100%;padding:38px 36px;
+    box-shadow:0 40px 80px -20px rgba(0,0,0,.5)}
+  .gate .b2{font-size:19px;font-weight:700;letter-spacing:.02em;color:var(--green-d)}
+  .gate .b2 small{display:block;font-size:10px;letter-spacing:.3em;color:#8A8D91;
+    font-weight:600;margin-top:6px}
+  .gate p{font-size:13.5px;color:#5C5F63;margin:14px 0 4px;line-height:1.55}
+  .gate label{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;margin:18px 0 7px}
+  .gate input{width:100%;padding:12px 14px;font:400 15px/1.3 'Instrument Sans',sans-serif;
+    border:1px solid var(--line);background:#fff;outline:none}
+  .gate input:focus{border-color:var(--green)}
+  .gate .go-btn{width:100%;margin-top:24px;padding:15px;font:700 14px/1 'Instrument Sans',sans-serif;
+    letter-spacing:.06em;color:#fff;background:var(--green);border:0;cursor:pointer}
+  .gate .go-btn:hover{background:var(--green-d)}
+  .gate .fine{font-size:12.5px;color:#5C5F63;margin-top:16px;text-align:center;line-height:1.6}
+  .gate .close{float:right;border:0;background:none;font-size:20px;cursor:pointer;color:#5C5F63}
+
+  /* ---- Phone overrides, last so they win over the base sizes ---------- */
+  @media (max-width:700px){
+    .tile{padding:clamp(9px,1.3vh,16px) 14px !important;gap:4px}
+    .tile h3{font-size:clamp(15px,1.9vh,18px)}
+    .tile .enter{font-size:12px}
+    .band .sub{display:none}
+    /* The footer stacks on a phone and was taking a quarter of the screen */
+    .foot .right{font-size:11px;line-height:1.5}
+  }
+
+  /* The homepage is a true one-screen composition at every breakpoint.
+     Interior pages keep normal document scrolling through chrome.css. */
+  /* The mosaic keeps a natural photo scale. Leftover height becomes
+     page padding above and below the card, not extra crop. */
+  html.home-page,body.home-page{height:100%;min-height:0 !important;overflow:hidden !important}
+  body.home-page{display:flex !important;flex-direction:column !important}
+  body.home-page .page{height:100vh !important;height:100dvh !important;min-height:0 !important;
+    overflow:hidden !important;display:flex !important;flex-direction:column !important;
+    gap:0 !important}
+  body.home-page .top{flex:0 0 auto !important;padding:0 !important;
+    margin-bottom:clamp(20px,3.5vh,40px) !important}
+  body.home-page .wrap{flex:0 1 auto !important;min-height:0 !important;margin:auto !important;
+    overflow:hidden !important;max-height:calc(100dvh - 16rem);
+    width:min(1452px, calc(100vw - 40px)) !important;max-width:1452px !important;
+    box-shadow:0 28px 70px rgba(28,31,36,.28), 0 6px 18px rgba(28,31,36,.14) !important}
+  body.home-page .mosaic{flex:1 1 auto !important;min-height:0 !important;overflow:hidden;
+    grid-template-rows:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+  body.home-page .hero img{object-fit:cover !important;object-position:center;height:100% !important;aspect-ratio:3/4 !important}
+  body.home-page .band{flex:0 0 auto !important}
+  body.home-page .band .sub{display:none}
+  body.home-page .foot{flex:0 0 auto !important;margin-top:clamp(20px,3.5vh,40px) !important}
+
+  @media(max-width:1180px){
+    body.home-page .mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto}
+  }
+  @media(max-width:700px){
+    body.home-page .top{padding:0 !important;margin-bottom:8px !important}
+    body.home-page .wrap{overflow:hidden !important}
+    body.home-page .mosaic{grid-template-columns:1fr 1fr !important;grid-template-rows:auto auto auto auto !important}
+    body.home-page .mosaic > *{min-height:0;overflow:hidden}
+    body.home-page .hero{grid-row:1 !important;grid-column:1/3 !important}
+    body.home-page .cellA,body.home-page .cellB,
+    body.home-page .cellC,body.home-page .cellD{padding:clamp(8px,1.25vh,13px) 12px}
+    body.home-page .foot{margin-top:8px !important}
+  }
+
+  body.home-page .home-destinations{grid-template-columns:repeat(4,minmax(0,1fr)) !important}
+  body.home-page .home-destinations .tile{padding:36px 16px !important;min-height:96px;height:96px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;min-width:0}
+  body.home-page .home-destinations h3{margin:0;font-size:clamp(15px,1.6vw,22px);line-height:1.2}
+
+  .home-help-cell{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:14px 20px;
+    font-size:13px;font-weight:400;line-height:1.4;text-decoration:none;
+    border:0;box-shadow:none;
+    text-transform:uppercase;letter-spacing:.08em;font-size:11px;color:#5C5F63;
+    background:#F7F7F6}
+  .home-help-cell .help-link{text-decoration:underline;text-underline-offset:3px;color:#5A6B42}
+  body.home-page .calgrid{grid-template-columns:auto minmax(0,1fr);align-items:start}
+  body.home-page .calgrid span,body.home-page .calgrid b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.45}
+  @media(min-width:1101px){
+    body.home-page .mosaic{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) !important;grid-template-rows:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) !important}
+    body.home-page .hero{grid-column:1 !important;grid-row:1/4 !important;align-self:stretch}
+    .remodel-help{grid-column:2;grid-row:3}.contact-help{grid-column:3;grid-row:3}
+  }
+  @media(max-width:1100px){
+    body.home-page .mosaic{grid-template-columns:1fr 1fr !important;grid-template-rows:auto auto auto auto !important}
+    body.home-page .hero{grid-column:1/3 !important;grid-row:1 !important}
+    .remodel-help{grid-column:1;grid-row:4}.contact-help{grid-column:2;grid-row:4}
+    .home-help-cell{padding:12px;font-size:10px}
+    body.home-page .home-destinations .tile{padding:24px 10px !important;min-height:72px;height:72px}
+    body.home-page .calgrid{grid-template-columns:1fr;gap:4px}
+  }
+  @media(max-width:860px){
+    body.home-page .home-destinations{display:grid !important;grid-template-columns:1fr 1fr !important;width:100%}
+    body.home-page .home-destinations .tile{padding:14px 12px !important;min-height:44px;height:auto !important;min-width:0 !important}
+    body.home-page .wrap{width:calc(100vw - 16px) !important;max-width:100% !important}
+    body.home-page .top .in{flex-wrap:nowrap !important;justify-content:flex-start !important}
+    body.home-page .burger{display:block !important;margin-left:auto !important;flex:0 0 auto;visibility:visible}
+    body.home-page .navr{display:none !important}
+
+    /* Phone: the photo is a real band like Lane Ranch, not a cropped sliver.
+       The one-screen lock stays on desktop; here the page may scroll. */
+    html.home-page,body.home-page{height:auto !important;min-height:100dvh !important;
+      overflow-x:hidden !important;overflow-y:auto !important}
+    body.home-page .page{height:auto !important;min-height:100dvh !important;
+      overflow:visible !important;display:flex !important;flex-direction:column !important}
+    body.home-page .top{margin-bottom:8px !important}
+    body.home-page .wrap{flex:0 0 auto !important;max-height:none !important;
+      overflow:visible !important;margin:0 auto 8px !important}
+    body.home-page .mosaic{flex:0 0 auto !important;min-height:0 !important;overflow:visible !important;
+      grid-template-columns:1fr 1fr !important;
+      grid-template-rows:auto minmax(120px,auto) minmax(120px,auto) auto !important}
+    body.home-page .mosaic > *{overflow:visible}
+    body.home-page .mosaic > .hero{overflow:hidden}
+    body.home-page .hero{grid-row:1 !important;grid-column:1/3 !important;
+      position:relative;height:auto !important;min-height:240px;
+      aspect-ratio:5/4;overflow:hidden}
+    body.home-page .hero img{position:absolute;inset:0;width:100% !important;height:100% !important;
+      aspect-ratio:auto !important;object-fit:cover !important;object-position:center 42% !important}
+    body.home-page .cellA,body.home-page .cellB,
+    body.home-page .cellC,body.home-page .cellD{min-height:120px;padding:16px 14px !important;overflow:visible}
+    body.home-page .kick{font-size:10px;letter-spacing:.1em}
+    body.home-page .reshead{font-size:15px !important;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+    body.home-page .foot{margin-top:8px !important}
+  }
+</style>
+</head>
+<body class="home-page">
+<div class="page">
+
+  <div class="top">
+   <div class="in">
+    <span class="brand" data-go="index.html">WILLOW BEND HOA</span>
+    <div class="navr">
+      <a href="about.html">ABOUT</a><a href="governance.html">GOVERNANCE</a><a href="meetings.html">MINUTES</a><a href="calendar.html">CALENDAR</a><a href="reservations.html">RESERVATIONS</a><a href="current.html">NEWS &amp; NOTICES</a><a href="finances.html">FINANCIALS</a>
+      <span class="login" data-go="login.html">OWNER LOGIN</span>
+    </div>
+      <button class="burger" id="burger" aria-label="Open menu">MENU</button>
+   </div>
+  </div>
+
+  <div class="wrap">
+  <div class="mosaic">
+    <div class="hero" data-go="about.html">
+      <img src="img/hero-house.jpg" alt="A shou sugi ban house at Willow Bend with the clubhouse beyond">
+      <div class="shade"></div>
+      <div class="title">ABOUT<span class="hero-community-name">WILLOW BEND</span></div>
+    </div>
+    <div class="cellA" data-go="meetings.html">
+      <div class="kick" style="margin-bottom:clamp(8px,1.8vh,18px)">NEXT MEETING</div>
+      <div class="big" id="t-meeting">Board Meeting<br>
+        <span class="metaline" style="color:#5C5F63">Tuesday, December 2 &middot; 6:00 pm &middot; Clubhouse</span></div>
+    </div>
+    <div class="cellB" data-go="newsletters.html">
+      <div class="kick">LATEST NEWSLETTER</div>
+      <div class="big" style="color:#1C1F24" id="t-news">Fall 2026
+        <div class="metaline" style="color:var(--sage-ink);letter-spacing:.04em" id="t-news-sub">Election, survey, landscape bids</div></div>
+    </div>
+    <div class="cellC" data-go="calendar.html">
+      <div>
+        <div class="kick" style="margin-bottom:2px">CALENDAR</div>
+        <div class="calgrid" id="t-cal">
+          <b>Tonight</b><span>Board meets · clubhouse, 6:00 pm</span>
+          <b>Dec 4</b><span>Meeting-time survey closes</span>
+          <b>Dec 11</b><span>Reserve study draft to the board</span>
+        </div>
+      </div>
+      <div class="go" style="margin-top:clamp(6px,1.4vh,14px);" aria-label="Full calendar">&rarr;</div>
+    </div>
+    <div class="cellD" data-go="reservations.html">
+      <div>
+        <div class="kick" style="margin-bottom:clamp(6px,1.6vh,16px)">RESERVATIONS</div>
+        <h3 class="reshead">Reserve bowling alley</h3>
+      </div>
+      <div class="go" aria-label="Reservations">&rarr;</div>
+    </div>
+    <a class="home-help-cell remodel-help" href="architectural.html"><span>Remodeling or Refreshing?</span><span class="help-link">Click here</span></a>
+    <a class="home-help-cell contact-help" href="contact.html"><span>Have a question?</span><span class="help-link">Click here</span></a>
+  </div>
+
+  <nav class="band home-destinations" aria-label="Community records">
+    <a class="tile" href="governance.html"><h3>Governance</h3></a>
+    <a class="tile" href="finances.html"><h3>Financials</h3></a>
+    <a class="tile" href="meetings.html"><h3>Minutes</h3></a>
+    <a class="tile" href="current.html"><h3>News &amp; Notices</h3></a>
+  </nav>
+  </div>
+
+  <div class="foot">
+   <div class="in">
+    <a href="contact.html" class="contact-btn"><span style="font-weight:500;color:var(--mut)">NEED SOMETHING?</span>
+      <span style="font-weight:700;text-decoration:underline;text-underline-offset:3px">CONTACT US &rarr;</span></a>
+    <div class="right">
+      <div>&copy; 2026 Willow Bend HOA</div>
+      <div class="dim">This site is for Willow Bend owners.</div>
+    </div>
+   </div>
+  </div>
+
+</div>
+
+<div class="veil" id="veil">
+  <div class="gate">
+    <button class="close" id="gateclose" aria-label="Close">&times;</button>
+    <div class="b2">WILLOW BEND<small>OWNER LOGIN</small></div>
+    <p>Willow Bend site is for owners. Log in to reach documents, minutes, calendar and reservations.</p>
+    <label>Email</label><input type="email" placeholder="you@example.com">
+    <label>Password</label><input type="password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;">
+    <button class="go-btn">LOG IN</button>
+    <div class="fine">Owner accounts are created by management.<br>Locked out? Westgate Property Management &middot; 208-555-0142</div>
+  </div>
+</div>
+
+<script>
+/* Frozen demonstration date: Tuesday, December 2, 2026. */
+/* Gate off for click-through testing: tiles and cells navigate directly. */
+document.querySelectorAll('[data-go]').forEach(function(el){
+  el.addEventListener('click',function(){location.href=el.getAttribute('data-go');});
+});
+var veil=document.getElementById('veil');
+document.getElementById('gateclose').addEventListener('click',function(){veil.classList.remove('on');});
+veil.addEventListener('click',function(ev){if(ev.target===veil)veil.classList.remove('on');});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape')veil.classList.remove('on');});
+</script>
+<script src="chrome.js"></script>
+</body>
+</html>

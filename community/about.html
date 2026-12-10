@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Willow Bend — Willow Bend HOA</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Willow Bend HOA">
+<meta property="og:title" content="About Willow Bend — Willow Bend HOA">
+<meta property="og:description" content="Documents, minutes, calendar and reservations for Willow Bend owners in Meridian, Idaho.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About Willow Bend — Willow Bend HOA">
+<meta name="twitter:description" content="Documents, minutes, calendar and reservations for Willow Bend owners in Meridian, Idaho.">
+<meta name="description" content="Documents, minutes, calendar and reservations for Willow Bend owners in Meridian, Idaho.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500&family=Source+Serif+4:ital,wght@1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chrome.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#EFEFEE;font-family:'Instrument Sans',sans-serif;color:#1C1F24}
+  a{color:#5A6B42} a:hover{color:#1C1F24}
+  .in{width:100%;margin:0 auto;padding-left:clamp(24px,3.4vw,64px);padding-right:clamp(24px,3.4vw,64px)}
+  .topbar{background:#1C1F24}
+  .navr{color:#C5C6C8;font-weight:500}
+  .navr a{color:#C5C6C8;text-decoration:none}
+  .navr a:hover,.navr a.on{color:#F7F7F6}
+  .login{background:rgba(251,249,243,.1);border:1px solid rgba(251,249,243,.35);
+    color:#F7F7F6;padding:10px 22px;font-weight:600;white-space:nowrap;text-decoration:none}
+  .login:hover{background:rgba(251,249,243,.18)}
+  .foot{background:#1C1F24}
+
+  html,body.about-page{height:100%;overflow:hidden}
+  body.about-page{display:flex;flex-direction:column;height:100vh;height:100dvh}
+  .page{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+  body.about-page .wrap{flex:0 1 auto !important;min-height:0;margin:auto !important;
+    max-height:calc(100dvh - 7.5rem);overflow:hidden;display:flex;flex-direction:column;background:#F4F5F3}
+  body.about-page .foot{flex:0 0 auto !important;margin:0 !important}
+
+  .mast{background:#1C1F24;padding:22px 40px 0;flex:0 0 auto}
+  .mast-k{font-size:10px;font-weight:700;letter-spacing:.18em;color:#A9BBA0}
+  .mast h1{margin:8px 0 0;font-size:clamp(28px,3.4vw,42px);font-weight:700;line-height:1;
+    letter-spacing:-.035em;color:#fff}
+  .facts{margin-top:18px;display:grid;grid-template-columns:repeat(6,1fr);
+    border-top:1px solid rgba(255,255,255,.18)}
+  .fact{padding:12px 16px 14px 0;border-right:1px solid rgba(255,255,255,.12)}
+  .fact:last-child{border-right:0}
+  .fact .k{font-size:10px;font-weight:700;letter-spacing:.14em;color:#A9BBA0}
+  .fact .v{margin-top:5px;font-size:16px;font-weight:700;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+  .fact .v a{color:#fff}
+
+  .mid{padding:28px 48px 24px;display:grid;grid-template-columns:1.15fr 1fr;gap:40px;
+    align-items:start;flex:0 0 auto}
+  .hist-k{font-size:11px;font-weight:700;letter-spacing:.18em;color:#5A6B42}
+  .copy{margin-top:10px;display:grid;gap:10px;font-family:'IBM Plex Sans',system-ui,sans-serif;
+    font-size:13.5px;line-height:1.5;color:#2A2F36}
+  .quote{margin-top:14px;padding:12px 16px;background:#fff;border-left:3px solid #5A6B42;
+    font-family:'Source Serif 4',Georgia,serif;font-style:italic;font-size:15px;line-height:1.45;color:#33383D}
+  .stack{display:grid;gap:2px}
+  .photo-lg{height:240px;overflow:hidden;background:#33383D}
+  .photo-lg img,.photo-sm img{width:100%;height:100%;object-fit:cover;display:block}
+  .stack-row{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+  .photo-sm{height:148px;overflow:hidden;background:#33383D}
+  .grounds{background:#5A6B42;padding:18px 20px;color:#fff}
+  .grounds .k{font-size:10px;font-weight:700;letter-spacing:.14em;color:#D8E3CF}
+  .grounds .list{margin-top:8px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:13px;line-height:1.45}
+  .grounds a{margin-top:10px;display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;
+    color:#fff;border-bottom:1.5px solid #fff;padding-bottom:1px}
+
+  .faqband{margin:0 40px 20px;background:#33383D;padding:18px 28px;display:grid;
+    grid-template-columns:1fr 1fr 260px;gap:0 40px;align-items:start;color:#fff;flex:0 0 auto}
+  .faqband .lab{font-size:11px;font-weight:700;letter-spacing:.18em;color:#A9BBA0;margin-bottom:4px}
+  .faqband .lab.span{grid-column:1 / 3}
+  .faq-col .faq-row{display:flex;justify-content:space-between;align-items:center;gap:12px;
+    padding:8px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:14px;font-weight:700;
+    color:#fff;cursor:pointer}
+  .faq-col .arr{color:#A9BBA0;font-weight:500}
+  .faq-a{display:none;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:13px;
+    line-height:1.45;color:#C9CDBD;padding:0 0 8px;font-weight:400}
+  .faq-row.on+.faq-a{display:block}
+  .faq-a a{color:#fff}
+  .contact .blk{margin-bottom:10px;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:13px;line-height:1.4}
+  .contact .k{font-size:10px;font-weight:700;letter-spacing:.14em;color:#A9BBA0;font-family:'Instrument Sans',sans-serif}
+  .contact .v{margin-top:4px;color:#fff;font-weight:500}
+  .contact .v a{color:#fff}
+  .ask{margin-top:6px;display:inline-block;font-size:12px;font-weight:500;letter-spacing:.14em;
+    color:#fff;border:1px solid rgba(255,255,255,.45);padding:11px 16px;text-decoration:none}
+  .ask:hover{background:rgba(255,255,255,.08);color:#fff}
+
+  .veil{position:fixed;inset:0;background:rgba(28,31,36,.6);display:none;align-items:center;
+    justify-content:center;z-index:100;padding:20px}
+  .veil.on{display:flex}
+  .gate{background:#F7F7F6;max-width:420px;width:100%;padding:38px 36px}
+  .gate .b2{font-size:19px;font-weight:700;color:#3A3D41}
+  .gate .b2 small{display:block;font-size:10px;letter-spacing:.3em;color:#8A8D91;margin-top:6px}
+  .gate p{font-size:13.5px;color:#5C5F63;margin:14px 0 4px}
+  .gate label{display:block;font-size:12px;font-weight:600;margin:18px 0 7px}
+  .gate input{width:100%;padding:12px 14px;font:400 15px/1.3 'Instrument Sans',sans-serif;border:1px solid #D8D8D6}
+  .gate .go-btn{width:100%;margin-top:24px;padding:15px;font:700 14px/1 'Instrument Sans',sans-serif;
+    letter-spacing:.06em;color:#fff;background:#5A6B42;border:0;cursor:pointer}
+  .gate .close{float:right;border:0;background:none;font-size:20px;cursor:pointer;color:#5C5F63}
+
+  @media(max-width:860px){
+    html,body.about-page{height:auto;overflow:auto}
+    body.about-page,.page{height:auto;min-height:100dvh;overflow:visible}
+    body.about-page .wrap{overflow:visible;flex:1 1 auto !important;margin:12px auto !important}
+    .mast{padding:24px 20px 0}
+    .mast h1{font-size:32px}
+    .facts{margin-top:16px;grid-template-columns:1fr 1fr}
+    .fact{padding:10px 12px 10px 0;border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}
+    .mid{padding:20px;grid-template-columns:1fr;gap:18px}
+    .photo-lg{height:200px}
+    .photo-sm{height:140px}
+    .stack-row{grid-template-columns:1fr}
+    .faqband{margin:0 16px 20px;padding:18px 16px;grid-template-columns:1fr}
+    .faqband .lab.span{grid-column:auto}
+    .copy{font-size:14px}
+  }
+</style>
+</head>
+<body class="about-page">
+<div class="page">
+
+  <div class="topbar">
+    <div class="in">
+      <a class="brand" href="index.html">WILLOW BEND HOA</a>
+      <div class="navr">
+      <a href="about.html" class="on">ABOUT</a><a href="governance.html">GOVERNANCE</a><a href="meetings.html">MINUTES</a><a href="calendar.html">CALENDAR</a><a href="reservations.html">RESERVATIONS</a><a href="current.html">NEWS &amp; NOTICES</a><a href="finances.html">FINANCIALS</a>
+      <a class="login" href="login.html">OWNER LOGIN</a>
+    </div>
+      <button class="burger" id="burger" aria-label="Open menu">MENU</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="mast">
+      <div class="mast-k">WILLOW BEND HOMEOWNERS ASSOCIATION</div>
+      <h1>About Willow Bend</h1>
+      <div class="facts">
+        <div class="fact"><div class="k">PLATTED</div><div class="v"><a href="view.html?d=19-plat-2004.html">June 2004</a></div></div>
+        <div class="fact"><div class="k">INCORPORATED</div><div class="v">22 May 2006</div></div>
+        <div class="fact"><div class="k">ACRES</div><div class="v">186</div></div>
+        <div class="fact"><div class="k">PHASES</div><div class="v">Four</div></div>
+        <div class="fact"><div class="k">LOTS</div><div class="v">340 residential</div></div>
+        <div class="fact"><div class="k">SETTING</div><div class="v">McCall, Idaho</div></div>
+      </div>
+    </div>
+
+    <div class="mid">
+      <div>
+        <div class="hist-k">HISTORY OF WILLOW BEND</div>
+        <div class="copy">
+          <div>Before it was a subdivision, this was the Calder farm on the Meridian bench. An irrigation lateral of the Nampa–Meridian Irrigation District ran the south edge of the property, and a corridor of willows had taken the banks for the better part of a century. The name stayed with the water after the farm was gone.</div>
+          <div>Westfield Homes recorded the Willow Bend plat in Ada County in June 2004: 186 acres in four phases, three hundred forty lots along the lateral and the new loop roads. The City of Meridian annexed the property in 2008. Owners incorporated as Willow Bend Homeowners Association, Inc. in 2006.</div>
+          <div>The street character is shou sugi ban: Japanese charred cedar on most street elevations, steel windows, standing-seam roofs, and naturalistic grasses in the park strips. The black is the plat. The green is the planting. The clubhouse follows the same cladding, low and linear, with the pool and ornamental-grass beds as its front garden.</div>
+        </div>
+        <div class="quote">Private lots are the owners’. The water, the willows, and the roads inside the gates are the association’s.</div>
+      </div>
+      <div class="stack">
+        <div class="photo-lg"><img src="img/clubhouse-court.jpg" alt="Two-story Willow Bend clubhouse with walkway and pool"></div>
+        <div class="stack-row">
+          <div class="photo-sm"><img src="img/clubhouse-winter.jpg" alt="Willow Bend clubhouse in winter"></div>
+          <div class="grounds">
+            <div class="k">GROUNDS &amp; AMENITIES</div>
+            <div class="list">Clubhouse · Pool &amp; Spa · Two pickleball courts · Bowling alley · Playground · Linear park · Mail kiosks</div>
+            <a href="https://maps.google.com/?q=McCall,+Idaho" target="_blank" rel="noopener">MCCALL, IDAHO →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="faqband" id="faq">
+      <div class="lab span">FAQ</div>
+      <div class="lab" style="grid-column:3">CONTACT</div>
+      <div class="faq-col">
+        <div class="faq-row"><span>Trash day</span><span class="arr">→</span></div>
+        <div class="faq-a">Thursday. Republic Services, 208-345-1266. One-day delay after Monday holidays.</div>
+        <div class="faq-row"><span>Utilities</span><span class="arr">→</span></div>
+        <div class="faq-a">Idaho Power, Intermountain Gas, City of Meridian water and sewer, Republic Services. Common-area irrigation is association-billed.</div>
+        <div class="faq-row" id="acc-process"><span>ACC approval process</span><span class="arr">→</span></div>
+        <div class="faq-a">Landscaping and exterior alterations go to the Architectural Control Committee before work starts. <a href="architectural.html">ACC review process →</a></div>
+        <div class="faq-row"><span>Amenity calendar</span><span class="arr">→</span></div>
+        <div class="faq-a">Pool season, court, bowling-alley and clubhouse reservations, and community events live on the Calendar.</div>
+        <div class="faq-row"><span>Pool hours</span><span class="arr">→</span></div>
+        <div class="faq-a">Memorial Day to mid-September, 8:00 am to 9:00 pm. Quiet hours 10:00 pm to 7:00 am.</div>
+      </div>
+      <div class="faq-col">
+        <div class="faq-row"><span>Courts</span><span class="arr">→</span></div>
+        <div class="faq-a">Two pickleball courts. Reserve on the Reservations page. Same fob as the clubhouse, pool, and bowling alley.</div>
+        <div class="faq-row"><span>Bowling alley</span><span class="arr">→</span></div>
+        <div class="faq-a">Two-lane house alley in the clubhouse lower level. Open 10:00 am to 9:00 pm. Reserve a lane on the <a href="reservations.html">Reservations</a> page. Same fob as the clubhouse, pool, and courts. House balls and shoes in the rack; no food on the approaches. One-hour reservations if others are waiting. Children under 12 with an adult.</div>
+        <div class="faq-row"><span>Dues</span><span class="arr">→</span></div>
+        <div class="faq-a">$285 per lot per quarter, billed by Westgate. Fiscal year is the calendar year.</div>
+        <div class="faq-row"><span>Parking</span><span class="arr">→</span></div>
+        <div class="faq-a">Street parking overnight is limited to 48 hours. No storage of trailers on Association roads.</div>
+        <div class="faq-row"><span>Lost a key or have a key question?</span><span class="arr">→</span></div>
+        <div class="faq-a">Two fobs per lot. Same fob for clubhouse, pool, courts, and bowling alley. Replacement $75. Fobs stay with the home on sale.</div>
+      </div>
+      <div class="contact">
+        <div class="blk">
+          <div class="k">MANAGEMENT</div>
+          <div class="v"><a href="mailto:manager@willowbendhoa.org">manager@willowbendhoa.org</a></div>
+          <div class="v" style="font-weight:400;color:#C9CDBD">208-555-0142</div>
+        </div>
+        <div class="blk">
+          <div class="k">BOARD</div>
+          <div class="v"><a href="mailto:board@willowbendhoa.org">board@willowbendhoa.org</a></div>
+        </div>
+        <a class="ask" href="contact.html">ASK A QUESTION</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot"></div>
+
+<div class="veil" id="veil">
+  <div class="gate">
+    <button class="close" id="gateclose" aria-label="Close">&times;</button>
+    <div class="b2">WILLOW BEND<small>OWNER LOGIN</small></div>
+    <p>Willow Bend site is for owners. Log in to reach documents, minutes, calendar and reservations.</p>
+    <label>Email</label><input type="email" placeholder="you@example.com">
+    <label>Password</label><input type="password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;">
+    <button class="go-btn">LOG IN</button>
+    <div class="fine">Owner accounts are created by management.<br>Locked out? Westgate Property Management &middot; 208-555-0142</div>
+  </div>
+</div>
+
+</div>
+<script>
+document.querySelectorAll('.faq-row').forEach(function(q){
+  q.addEventListener('click',function(){q.classList.toggle('on');});
+});
+var linkedFaq=location.hash?document.querySelector(location.hash):null;
+if(linkedFaq&&linkedFaq.classList.contains('faq-row'))linkedFaq.classList.add('on');
+var veil=document.getElementById('veil');
+document.getElementById('gateclose').addEventListener('click',function(){veil.classList.remove('on');});
+veil.addEventListener('click',function(ev){if(ev.target===veil)veil.classList.remove('on');});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape')veil.classList.remove('on');});
+</script>
+<script src="chrome.js"></script>
+</body>
+</html>
